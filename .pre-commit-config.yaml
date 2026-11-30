@@ -1,0 +1,54 @@
+ci:
+  autofix_commit_msg: "style(pre-commit): autofix"
+  # pre-commit.ci has no .NET SDK. The pre-commit GitHub Actions workflow runs this hook.
+  skip: [dotnet-format]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+        args: [--unsafe]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: local
+    hooks:
+      - id: dotnet-format
+        name: dotnet-format
+        language: system
+        entry: dotnet format whitespace --folder --include
+        types: [c#]
+        exclude: >
+          (?x)^(
+              Assets/Awsim/Inputactions/Awsim\.cs|
+              Assets/Awsim/Scripts/Usecase/ScenarioSimulatorConnection/Proto/.*
+          )$
+
+# Vendored code, minified files, and files that Unity writes
+exclude: >
+  (?x)^(
+      Assets/RGLUnityPlugin/.*|
+      Assets/Ros2ForUnity/.*|
+      Assets/TextMesh\ Pro/.*|
+      Packages/.*|
+      ProjectSettings/.*|
+      \.vsconfig|
+      .*\.slnx?|
+      .*\.min\.(css|js)|
+      .*\.anim|
+      .*\.asset|
+      .*\.controller|
+      .*\.css|
+      .*\.dae|
+      .*\.lighting|
+      .*\.mat|
+      .*\.meta|
+      .*\.prefab|
+      .*\.preset|
+      .*\.unity
+  )$
