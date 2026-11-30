@@ -12,6 +12,7 @@
 # Outputs, for each pipeline:
 #   HDRP: $BUILD_DIR/AWSIM-Demo/AWSIM-Demo.x86_64 and $BUILD_DIR/AWSIM-Demo.zip
 #   URP:  $BUILD_DIR/AWSIM-Demo-Lightweight/AWSIM-Demo-Lightweight.x86_64 and $BUILD_DIR/AWSIM-Demo-Lightweight.zip
+# Each player directory also gets sample-config.json (use it with --json_path).
 #
 # The script changes ProjectSettings to switch the render pipeline and restores them on exit.
 
@@ -95,6 +96,7 @@ for srp in "${srps[@]}"; do
 
   echo "== $srp: zip $build_dir/$name.zip"
   rm -rf "$out"/*_BurstDebugInformation_DoNotShip
+  cp "$repo/Assets/Awsim/Scenes/AutowareSimulationDemo/sample-config.json" "$out/"
   (cd "$build_dir" && zip -qr "$name.zip" "$name")
 done
 
