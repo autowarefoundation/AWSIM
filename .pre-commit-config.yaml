@@ -18,11 +18,24 @@ repos:
         language: system
         entry: dotnet format whitespace --folder --include
         types: [c#]
-        exclude: >
+        exclude: &dotnet-format-exclude >
           (?x)^(
               Assets/Awsim/Inputactions/Awsim\.cs|
               Assets/Awsim/Scripts/Usecase/ScenarioSimulatorConnection/Proto/.*
           )$
+
+      # Full dotnet format with the Unity solution. It also formats code inside
+      # #if blocks for the active symbols. Unity generates the .csproj files, so
+      # CI cannot run this hook. Run it locally with:
+      # pre-commit run --hook-stage manual dotnet-format-full --all-files
+      - id: dotnet-format-full
+        name: dotnet-format-full
+        language: system
+        entry: dotnet format AWSIM.slnx --no-restore --include
+        types: [c#]
+        require_serial: true
+        stages: [manual]
+        exclude: *dotnet-format-exclude
 
 # Vendored code, minified files, and files that Unity writes
 exclude: >

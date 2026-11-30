@@ -193,8 +193,8 @@ namespace Awsim.Common
       }
 
 #if UNITY_EDITOR
-            if (Time.deltaTime == 0.0f)
-                return;
+      if (Time.deltaTime == 0.0f)
+        return;
 #endif
       if (_target == null)
         return;

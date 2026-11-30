@@ -59,6 +59,26 @@ Basically, please follow these guidelines for coding.
       room for this, arguments may instead be placed on subsequent lines with
       a four space indent. The code example below illustrates this.
 
+### Automatic formatting
+
+AWSIM uses [pre-commit](https://pre-commit.com/) and `dotnet format` with the rules in `.editorconfig`. The `pre-commit` workflow runs the hooks on each pull request and pushes the fixes to the pull request.
+
+To run the hooks on your machine, install pre-commit and the .NET SDK. Then run these commands in the repository root:
+
+```bash
+pre-commit install
+pre-commit run --all-files
+```
+
+The `dotnet-format` hook does not know the Unity symbols (for example `UNITY_EDITOR`, `URP`, and `HDRP`). As a result, it does not format code inside `#if` blocks. The manual `dotnet-format-full` hook uses the Unity solution and formats the code for the active symbols.
+
+1. Open the project in the Unity Editor one time. Unity generates the `.csproj` files.
+2. Run the full hook:
+
+    ```bash
+    pre-commit run --hook-stage manual dotnet-format-full --all-files
+    ```
+
 ### Example code
 
 ```cs {.yaml .no-copy}
