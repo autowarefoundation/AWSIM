@@ -140,6 +140,10 @@ namespace Awsim.Common.Editor
         var report = BuildPipeline.BuildPlayer(options);
         var summary = report.summary;
         Debug.Log($"[AwsimBuild] Result={summary.result}, errors={summary.totalErrors}, size={summary.totalSize / (1024 * 1024)} MiB, time={summary.totalTime}");
+        if (summary.result == BuildResult.Succeeded)
+        {
+          LinuxPluginLayout.Apply(options.locationPathName);
+        }
 
         EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
       }
