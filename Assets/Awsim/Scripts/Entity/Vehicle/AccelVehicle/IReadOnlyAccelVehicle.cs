@@ -16,27 +16,27 @@ using UnityEngine;
 
 namespace Awsim.Entity
 {
-    public interface IReadOnlyAccelVehicle
-    {
-        public float AccelerationInput { get; }
-        public float SteerTireAngleInput { get; }
-        public Gear GearInput { get; }
-        public TurnIndicators TurnIndicatorsInput { get; }
-        public HazardLights HazardLightsInput { get; }
-        public Vector3 LocalAcceleration { get; }
-        public float SteerTireAngle { get; }
-        public Gear Gear { get; }
-        public TurnIndicators TurnIndicators { get; }
-        public HazardLights HazardLights { get; }
-        public float Speed { get; }
-        public Vector3 Velocity { get; }
-        public Vector3 LocalVelocity { get; }
-        public Vector3 AngularVelocity { get; }
-        public Vector3 AngularAcceleration { get; }
-        public AccelVehicle.Wheel[] Wheels { get; }
-        public float SteerTireAngleNormalized { get; }
-        public float MaxSteerTireAngleInput { get; }
-        public float MaxAccelerationInput { get; }
-        public float MaxDecelerationInput { get; }
-    }
+  public interface IReadOnlyAccelVehicle
+  {
+    public float AccelerationInput { get; }
+    public float SteerTireAngleInput { get; }
+    public Gear GearInput { get; }
+    public TurnIndicators TurnIndicatorsInput { get; }
+    public HazardLights HazardLightsInput { get; }
+    public Vector3 LocalAcceleration { get; }
+    public float SteerTireAngle { get; }
+    public Gear Gear { get; }
+    public TurnIndicators TurnIndicators { get; }
+    public HazardLights HazardLights { get; }
+    public float Speed { get; }
+    public Vector3 Velocity { get; }
+    public Vector3 LocalVelocity { get; }
+    public Vector3 AngularVelocity { get; }
+    public Vector3 AngularAcceleration { get; }
+    public AccelVehicle.Wheel[] Wheels { get; }
+    public float SteerTireAngleNormalized { get; }
+    public float MaxSteerTireAngleInput { get; }
+    public float MaxAccelerationInput { get; }
+    public float MaxDecelerationInput { get; }
+  }
 }

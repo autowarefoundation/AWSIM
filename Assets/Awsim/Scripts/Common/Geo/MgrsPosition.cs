@@ -16,9 +16,9 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    public class MgrsPosition : SingletonMonoBehaviour<MgrsPosition>
-    {
-        public Mgrs Mgrs => _mgrs;
-        [SerializeField] Mgrs _mgrs;
-    }
+  public class MgrsPosition : SingletonMonoBehaviour<MgrsPosition>
+  {
+    public Mgrs Mgrs => _mgrs;
+    [SerializeField] Mgrs _mgrs;
+  }
 }

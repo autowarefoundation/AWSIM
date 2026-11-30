@@ -18,62 +18,62 @@ using Awsim.Entity;
 
 namespace Awsim.Usecase.TrafficSimulation
 {
-    /// <summary>
-    /// Visualization step implementation for a NPC vehicle simulation.
-    /// Based on the results of the simulation steps, it updates <see cref="TrafficSimNpcVehicle"/>.
-    /// </summary>
-    public class NpcVehicleVisualizationStep
+  /// <summary>
+  /// Visualization step implementation for a NPC vehicle simulation.
+  /// Based on the results of the simulation steps, it updates <see cref="TrafficSimNpcVehicle"/>.
+  /// </summary>
+  public class NpcVehicleVisualizationStep
+  {
+    public void Execute(IReadOnlyList<NpcVehicleInternalState> states)
     {
-        public void Execute(IReadOnlyList<NpcVehicleInternalState> states)
-        {
-            foreach (var state in states)
-            {
-                ApplyPose(state);
-                ApplyTurnSignalState(state);
-            }
-        }
-
-        static void ApplyPose(NpcVehicleInternalState state)
-        {
-            if (state.ShouldDespawn)
-                return;
-
-            var vehicle = state.Vehicle;
-            vehicle.NpcVehicle.PoseInput = new Pose(state.Position, Quaternion.AngleAxis(state.Yaw, Vector3.up));
-        }
-
-        static void ApplyTurnSignalState(NpcVehicleInternalState state)
-        {
-            if (state.ShouldDespawn || state.FollowingLanes.Count <= 1)
-                return;
-
-            var vehicle = state.Vehicle;
-            switch (state.FollowingLanes[0].TurnDirection)
-            {
-                case TrafficLane.TurnDirectionType.Left:
-                    vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Left);
-                    break;
-                case TrafficLane.TurnDirectionType.Right:
-                    vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Right);
-                    break;
-                case TrafficLane.TurnDirectionType.Straight:
-                default:
-                    switch (state.FollowingLanes[1].TurnDirection)
-                    {
-                        case TrafficLane.TurnDirectionType.Left:
-                            vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Left);
-                            break;
-                        case TrafficLane.TurnDirectionType.Right:
-                            vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Right);
-                            break;
-                        case TrafficLane.TurnDirectionType.Straight:
-                        default:
-                            vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Off);
-                            break;
-                    }
-
-                    break;
-            }
-        }
+      foreach (var state in states)
+      {
+        ApplyPose(state);
+        ApplyTurnSignalState(state);
+      }
     }
+
+    static void ApplyPose(NpcVehicleInternalState state)
+    {
+      if (state.ShouldDespawn)
+        return;
+
+      var vehicle = state.Vehicle;
+      vehicle.NpcVehicle.PoseInput = new Pose(state.Position, Quaternion.AngleAxis(state.Yaw, Vector3.up));
+    }
+
+    static void ApplyTurnSignalState(NpcVehicleInternalState state)
+    {
+      if (state.ShouldDespawn || state.FollowingLanes.Count <= 1)
+        return;
+
+      var vehicle = state.Vehicle;
+      switch (state.FollowingLanes[0].TurnDirection)
+      {
+        case TrafficLane.TurnDirectionType.Left:
+          vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Left);
+          break;
+        case TrafficLane.TurnDirectionType.Right:
+          vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Right);
+          break;
+        case TrafficLane.TurnDirectionType.Straight:
+        default:
+          switch (state.FollowingLanes[1].TurnDirection)
+          {
+            case TrafficLane.TurnDirectionType.Left:
+              vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Left);
+              break;
+            case TrafficLane.TurnDirectionType.Right:
+              vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Right);
+              break;
+            case TrafficLane.TurnDirectionType.Straight:
+            default:
+              vehicle.NpcVehicle.SetTurnSignalState(PoseVehicle.TurnSignalState.Off);
+              break;
+          }
+
+          break;
+      }
+    }
+  }
 }

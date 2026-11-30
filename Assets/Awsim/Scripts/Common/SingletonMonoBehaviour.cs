@@ -16,33 +16,33 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Apply a singleton to MonoBehaviour
+  /// </summary>
+  /// <typeparam name="T">Types to be Singleton</typeparam>
+  public class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBehaviour
+  {
+    static T _instance;
+
     /// <summary>
-    /// Apply a singleton to MonoBehaviour
+    /// Returns the instance of this singleton
     /// </summary>
-    /// <typeparam name="T">Types to be Singleton</typeparam>
-    public class SingletonMonoBehaviour<T> : MonoBehaviour where T : MonoBehaviour
+    public static T Instance
     {
-        static T _instance;
-
-        /// <summary>
-        /// Returns the instance of this singleton
-        /// </summary>
-        public static T Instance
+      get
+      {
+        if (_instance == null)
         {
-            get
-            {
-                if (_instance == null)
-                {
-                    _instance = (T)FindFirstObjectByType(typeof(T));
+          _instance = (T)FindFirstObjectByType(typeof(T));
 
-                    if (_instance == null)
-                    {
-                        Debug.LogError("An instance of " + typeof(T) + "is needed in the scene, but there is none.");
-                    }
-                }
-
-                return _instance;
-            }
+          if (_instance == null)
+          {
+            Debug.LogError("An instance of " + typeof(T) + "is needed in the scene, but there is none.");
+          }
         }
+
+        return _instance;
+      }
     }
+  }
 }

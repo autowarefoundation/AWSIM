@@ -18,66 +18,66 @@ using UnityEngine;
 
 namespace Awsim.Usecase.PcdGeneration
 {
+  /// <summary>
+  /// Represent a path of polyline.
+  /// </summary>
+  public class PolyLinePath : Path<Vector3>
+  {
+    List<Vector3> _points = new List<Vector3>();
+    SortedList<float, Line> _lines = new SortedList<float, Line>();
+
     /// <summary>
-    /// Represent a path of polyline.
+    /// Initialize <see cref="PolyLinePath"/>.
     /// </summary>
-    public class PolyLinePath : Path<Vector3>
+    public PolyLinePath() { }
+
+    /// <summary>
+    /// Initialize <see cref="PolyLinePath"/>.
+    /// </summary>
+    /// <param name="points"></param>
+    public PolyLinePath(Vector3[] points)
     {
-        List<Vector3> _points = new List<Vector3>();
-        SortedList<float, Line> _lines = new SortedList<float, Line>();
-
-        /// <summary>
-        /// Initialize <see cref="PolyLinePath"/>.
-        /// </summary>
-        public PolyLinePath() { }
-
-        /// <summary>
-        /// Initialize <see cref="PolyLinePath"/>.
-        /// </summary>
-        /// <param name="points"></param>
-        public PolyLinePath(Vector3[] points)
-        {
-            foreach (var point in points)
-            {
-                Extend(point);
-            }
-        }
-
-        public override void Extend(Vector3 point)
-        {
-            this._points.Add(point);
-            if (this._points.Count == 1)
-            {
-                return;
-            }
-            var point1 = this._points[this._points.Count - 2];
-            var line = new Line(point1, point);
-            if (line.Length < 0.001f)
-            {
-                return;
-            }
-            this._lines.Add(this.Length, line);
-            this.Length += line.Length;
-        }
-
-        public override Vector3 Point(float distance)
-        {
-            var key = NearestSmallKey(distance);
-            return this._lines[key].Point(distance - key);
-        }
-
-        private float NearestSmallKey(float distance)
-        {
-            var prevLine = this._lines.First();
-            foreach (var line in this._lines)
-            {
-                if (line.Key > distance)
-                {
-                    return prevLine.Key;
-                }
-                prevLine = line;
-            }
-            return this._lines.Keys.Last();
-        }
+      foreach (var point in points)
+      {
+        Extend(point);
+      }
     }
+
+    public override void Extend(Vector3 point)
+    {
+      this._points.Add(point);
+      if (this._points.Count == 1)
+      {
+        return;
+      }
+      var point1 = this._points[this._points.Count - 2];
+      var line = new Line(point1, point);
+      if (line.Length < 0.001f)
+      {
+        return;
+      }
+      this._lines.Add(this.Length, line);
+      this.Length += line.Length;
+    }
+
+    public override Vector3 Point(float distance)
+    {
+      var key = NearestSmallKey(distance);
+      return this._lines[key].Point(distance - key);
+    }
+
+    private float NearestSmallKey(float distance)
+    {
+      var prevLine = this._lines.First();
+      foreach (var line in this._lines)
+      {
+        if (line.Key > distance)
+        {
+          return prevLine.Key;
+        }
+        prevLine = line;
+      }
+      return this._lines.Keys.Last();
+    }
+  }
 }

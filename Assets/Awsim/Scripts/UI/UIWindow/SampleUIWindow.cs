@@ -14,11 +14,11 @@
 
 namespace Awsim.UI
 {
-    /// <summary>
-    /// Sample UI window.
-    /// </summary>
-    public class SampleUIWindow : UIWindow
-    {
+  /// <summary>
+  /// Sample UI window.
+  /// </summary>
+  public class SampleUIWindow : UIWindow
+  {
 
-    }
+  }
 }

@@ -17,28 +17,28 @@ using Awsim.Entity;
 
 namespace Awsim.Usecase.TrafficSimulation
 {
-    public class TrafficSimNpcVehicle : MonoBehaviour
+  public class TrafficSimNpcVehicle : MonoBehaviour
+  {
+    public PoseVehicle NpcVehicle => _npcVehicle;
+    public uint Id => _id;
+
+    [SerializeField] PoseVehicle _npcVehicle;
+    uint _id;
+
+    public void Initialize(uint id)
     {
-        public PoseVehicle NpcVehicle => _npcVehicle;
-        public uint Id => _id;
-
-        [SerializeField] PoseVehicle _npcVehicle;
-        uint _id;
-
-        public void Initialize(uint id)
-        {
-            _id = id;
-            _npcVehicle.Initialize();
-        }
-
-        public void OnUpdate()
-        {
-            NpcVehicle.OnUpdate();
-        }
-
-        public void OnFixedUpdate()
-        {
-            NpcVehicle.OnFixedUpdate();
-        }
+      _id = id;
+      _npcVehicle.Initialize();
     }
+
+    public void OnUpdate()
+    {
+      NpcVehicle.OnUpdate();
+    }
+
+    public void OnFixedUpdate()
+    {
+      NpcVehicle.OnFixedUpdate();
+    }
+  }
 }

@@ -19,23 +19,23 @@ using Awsim.Common;
 
 namespace Awsim.UI
 {
-    public class TimeScaleUIWindow : UIWindow
+  public class TimeScaleUIWindow : UIWindow
+  {
+    [SerializeField] TMP_Text _timeScaleText;
+    [SerializeField] Slider _timeScaleSlider;
+
+    public override void OnStart()
     {
-        [SerializeField] TMP_Text _timeScaleText;
-        [SerializeField] Slider _timeScaleSlider;
-
-        public override void OnStart()
-        {
-            _timeScaleSlider.value = Time.timeScale;
-            _timeScaleText.text = "x " + _timeScaleSlider.value.ToString("F2");
-        }
-
-        public void SetTimeScale(float timeScale)
-        {
-            Time.timeScale = timeScale;
-            _timeScaleText.text = "x " + timeScale.ToString("F2");
-
-            ThreadSafeTime.SyncTimeScale();
-        }
+      _timeScaleSlider.value = Time.timeScale;
+      _timeScaleText.text = "x " + _timeScaleSlider.value.ToString("F2");
     }
+
+    public void SetTimeScale(float timeScale)
+    {
+      Time.timeScale = timeScale;
+      _timeScaleText.text = "x " + timeScale.ToString("F2");
+
+      ThreadSafeTime.SyncTimeScale();
+    }
+  }
 }

@@ -14,12 +14,12 @@
 
 namespace Awsim.Usecase.ScenarioSimulatorConnection
 {
-    public interface IScenarioEgoVehicle
-    {
-        public void Initialize();
+  public interface IScenarioEgoVehicle
+  {
+    public void Initialize();
 
-        public void OnUpdate();
+    public void OnUpdate();
 
-        public void OnFixedUpdate();
-    }
+    public void OnFixedUpdate();
+  }
 }

@@ -14,13 +14,13 @@
 
 namespace Awsim.Usecase.TrafficSimulation
 {
-    public static class SpawnIdGenerator
-    {
-        static uint _nextId = 0;
+  public static class SpawnIdGenerator
+  {
+    static uint _nextId = 0;
 
-        public static uint Generate()
-        {
-            return _nextId++;
-        }
+    public static uint Generate()
+    {
+      return _nextId++;
     }
+  }
 }

@@ -18,24 +18,24 @@ using RGLUnityPlugin;
 
 namespace Awsim.Entity
 {
-    public enum PointCloudFormat : UInt32
-    {
-        Pcl24,
-        Pcl48,
-        PointXYZIRCAEDT,
-        MLInstanceSegmentation,
-        RadarSmartMicro,
-        Custom,
-    }
+  public enum PointCloudFormat : UInt32
+  {
+    Pcl24,
+    Pcl48,
+    PointXYZIRCAEDT,
+    MLInstanceSegmentation,
+    RadarSmartMicro,
+    Custom,
+  }
 
-    public static class PointCloudFormatLibrary
-    {
-        /// <summary>
-        /// Each of the following entries describes the point format (fields) for ROS2 and RGL.
-        /// </summary>
-        public static readonly Dictionary<PointCloudFormat, RGLField[]> ByFormat =
-            new Dictionary<PointCloudFormat, RGLField[]>
-            {
+  public static class PointCloudFormatLibrary
+  {
+    /// <summary>
+    /// Each of the following entries describes the point format (fields) for ROS2 and RGL.
+    /// </summary>
+    public static readonly Dictionary<PointCloudFormat, RGLField[]> ByFormat =
+        new Dictionary<PointCloudFormat, RGLField[]>
+        {
                 // 24-byte format used by Autoware
                 {PointCloudFormat.Pcl24, new[]
                 {
@@ -92,6 +92,6 @@ namespace Awsim.Entity
                 }},
                 // Custom format (empty by default)
                 {PointCloudFormat.Custom, Array.Empty<RGLField>()},
-            };
-    }
+        };
+  }
 }

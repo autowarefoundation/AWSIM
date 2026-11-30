@@ -14,20 +14,20 @@
 
 namespace Awsim.Entity
 {
-    /// <summary>
-    /// Autoware's ControlMode.
-    /// </summary>
-    /// <see href="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/ControlModeReport.msg"/>
-    public enum ControlMode
-    {
-        // TODO: Support for commented-out control modes
+  /// <summary>
+  /// Autoware's ControlMode.
+  /// </summary>
+  /// <see href="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/ControlModeReport.msg"/>
+  public enum ControlMode
+  {
+    // TODO: Support for commented-out control modes
 
-        //NO_COMMAND                      = 0,
-        Autonomous = 1,
-        //AUTONOMOUS_STEER_ONLY           = 2,
-        //AUTONOMOUS_VELOCITY_ONLY        = 3,
-        Manual = 4,
-        //DISENGAGED                      = 5,
-        //NOT_READY                       = 6
-    }
+    //NO_COMMAND                      = 0,
+    Autonomous = 1,
+    //AUTONOMOUS_STEER_ONLY           = 2,
+    //AUTONOMOUS_VELOCITY_ONLY        = 3,
+    Manual = 4,
+    //DISENGAGED                      = 5,
+    //NOT_READY                       = 6
+  }
 }

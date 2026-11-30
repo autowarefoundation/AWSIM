@@ -18,38 +18,38 @@ using UnityEngine;
 
 namespace Awsim.UI
 {
-    public class AccelVehicleMeterUIWindow : UIWindow
+  public class AccelVehicleMeterUIWindow : UIWindow
+  {
+    public AccelVehicle Vehicle { get; set; }
+
+    [SerializeField] TMP_Text _speedValueText;
+    [SerializeField] TMP_Text _gearValueText;
+
+    public override void OnStart()
     {
-        public AccelVehicle Vehicle { get; set; }
-
-        [SerializeField] TMP_Text _speedValueText;
-        [SerializeField] TMP_Text _gearValueText;
-
-        public override void OnStart()
-        {
-            UpdateText();
-        }
-
-        public override void OnUpdate()
-        {
-            UpdateText();
-        }
-
-        void UpdateText()
-        {
-            if (Vehicle == null || !Shown)
-                return;
-
-            _speedValueText.text = (Vehicle.Speed * 3.6f).ToString("F0");
-
-            if (Vehicle.Gear == Gear.Drive)
-                _gearValueText.text = "D";
-            else if (Vehicle.Gear == Gear.Neutral)
-                _gearValueText.text = "N";
-            else if (Vehicle.Gear == Gear.Parking)
-                _gearValueText.text = "P";
-            else if (Vehicle.Gear == Gear.Reverse)
-                _gearValueText.text = "R";
-        }
+      UpdateText();
     }
+
+    public override void OnUpdate()
+    {
+      UpdateText();
+    }
+
+    void UpdateText()
+    {
+      if (Vehicle == null || !Shown)
+        return;
+
+      _speedValueText.text = (Vehicle.Speed * 3.6f).ToString("F0");
+
+      if (Vehicle.Gear == Gear.Drive)
+        _gearValueText.text = "D";
+      else if (Vehicle.Gear == Gear.Neutral)
+        _gearValueText.text = "N";
+      else if (Vehicle.Gear == Gear.Parking)
+        _gearValueText.text = "P";
+      else if (Vehicle.Gear == Gear.Reverse)
+        _gearValueText.text = "R";
+    }
+  }
 }

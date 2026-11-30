@@ -14,14 +14,14 @@
 
 namespace Awsim.Entity
 {
-    /// <summary>
-    /// Autoware's Hazard Lights.
-    /// </summary>
-    /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/HazardLightsCommand.msg"/>
-    /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/HazardLightsReport.msg"/>
-    public enum HazardLights
-    {
-        Disable = 0,
-        Enable = 1,
-    }
+  /// <summary>
+  /// Autoware's Hazard Lights.
+  /// </summary>
+  /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/HazardLightsCommand.msg"/>
+  /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/HazardLightsReport.msg"/>
+  public enum HazardLights
+  {
+    Disable = 0,
+    Enable = 1,
+  }
 }

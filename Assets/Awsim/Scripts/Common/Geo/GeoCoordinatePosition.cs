@@ -17,10 +17,10 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    [Serializable]
-    public class GeoCoordinatePosition : SingletonMonoBehaviour<GeoCoordinatePosition>
-    {
-        public GeoCoordinate GeoCoordinate => _geoCoordinate;
-        [SerializeField] GeoCoordinate _geoCoordinate;
-    }
+  [Serializable]
+  public class GeoCoordinatePosition : SingletonMonoBehaviour<GeoCoordinatePosition>
+  {
+    public GeoCoordinate GeoCoordinate => _geoCoordinate;
+    [SerializeField] GeoCoordinate _geoCoordinate;
+  }
 }

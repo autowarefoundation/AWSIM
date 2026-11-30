@@ -16,15 +16,15 @@ using UnityEngine;
 
 namespace Awsim.Common.Editor
 {
-    [UnityEditor.AssetImporters.ScriptedImporter(1, "osm")]
-    public class OsmImporter : UnityEditor.AssetImporters.ScriptedImporter
+  [UnityEditor.AssetImporters.ScriptedImporter(1, "osm")]
+  public class OsmImporter : UnityEditor.AssetImporters.ScriptedImporter
+  {
+    public override void OnImportAsset(UnityEditor.AssetImporters.AssetImportContext ctx)
     {
-        public override void OnImportAsset(UnityEditor.AssetImporters.AssetImportContext ctx)
-        {
-            var container = ScriptableObject.CreateInstance<OsmDataContainer>();
-            container.Data = OsmData.Read(ctx.assetPath);
-            ctx.AddObjectToAsset("OSM Data", container);
-            ctx.SetMainObject(container);
-        }
+      var container = ScriptableObject.CreateInstance<OsmDataContainer>();
+      container.Data = OsmData.Read(ctx.assetPath);
+      ctx.AddObjectToAsset("OSM Data", container);
+      ctx.SetMainObject(container);
     }
+  }
 }

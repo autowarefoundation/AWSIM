@@ -19,28 +19,28 @@ using UnityEngine.UI;
 
 namespace Awsim.UI
 {
-    public class ToggleButton : MonoBehaviour
+  public class ToggleButton : MonoBehaviour
+  {
+    [SerializeField] Toggle _toggle;
+    [SerializeField] TMP_Text _text;
+
+    public void Initialize(string windowName, bool initialShown, Action toggleOnAction, Action toggleOffAction)
     {
-        [SerializeField] Toggle _toggle;
-        [SerializeField] TMP_Text _text;
+      _toggle.isOn = initialShown;
 
-        public void Initialize(string windowName, bool initialShown, Action toggleOnAction, Action toggleOffAction)
-        {
-            _toggle.isOn = initialShown;
-
-            _text.text = windowName;
-            _toggle.onValueChanged.AddListener(isOn =>
-            {
-                if (isOn)
-                    toggleOnAction();
-                else
-                    toggleOffAction();
-            });
-        }
-
-        public void SetIsOn(bool isOn)
-        {
-            _toggle.isOn = isOn;
-        }
+      _text.text = windowName;
+      _toggle.onValueChanged.AddListener(isOn =>
+      {
+        if (isOn)
+          toggleOnAction();
+        else
+          toggleOffAction();
+      });
     }
+
+    public void SetIsOn(bool isOn)
+    {
+      _toggle.isOn = isOn;
+    }
+  }
 }

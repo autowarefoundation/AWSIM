@@ -18,27 +18,27 @@ using Awsim.Entity;
 
 namespace Awsim.UI
 {
-    public class CameraSensorUIWindow : UIWindow
+  public class CameraSensorUIWindow : UIWindow
+  {
+    public ICameraSensor CameraSensor
     {
-        public ICameraSensor CameraSensor
+      get
+      {
+        return _cameraSensor;
+      }
+
+      set
+      {
+        _cameraSensor = value;
+        _cameraSensor.OnOutput += (CameraSensor.IReadOnlyOutputData outputData) =>
         {
-            get
-            {
-                return _cameraSensor;
-            }
+          _rawImage.texture = outputData.OutputRenderTexture;
+        };
+      }
 
-            set
-            {
-                _cameraSensor = value;
-                _cameraSensor.OnOutput += (CameraSensor.IReadOnlyOutputData outputData) =>
-                {
-                    _rawImage.texture = outputData.OutputRenderTexture;
-                };
-            }
-
-        }
-
-        [SerializeField] RawImage _rawImage;
-        ICameraSensor _cameraSensor;
     }
+
+    [SerializeField] RawImage _rawImage;
+    ICameraSensor _cameraSensor;
+  }
 }

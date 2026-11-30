@@ -18,27 +18,27 @@ using Awsim.Common;
 
 namespace Awsim.Scene.IntegrateScenarioSimulatorDemo
 {
-    public class IntegrateScenarioSimulatorDemo : MonoBehaviour
+  public class IntegrateScenarioSimulatorDemo : MonoBehaviour
+  {
+    [SerializeField] ScenarioSimulatorClient _scenarioSimulatorClient;
+    [SerializeField] ClockRos2Publisher _clockRos2Publisher;
+
+    void Start()
     {
-        [SerializeField] ScenarioSimulatorClient _scenarioSimulatorClient;
-        [SerializeField] ClockRos2Publisher _clockRos2Publisher;
-
-        void Start()
-        {
-            AwsimRos2Node.Initialize("AWSIM", TimeSourceType.External);
-            _clockRos2Publisher.Initialize();
-            _scenarioSimulatorClient.Initialize();
-        }
-
-        void Update()
-        {
-            _clockRos2Publisher.OnUpdate();
-            _scenarioSimulatorClient.OnUpdate();
-        }
-
-        void FixedUpdate()
-        {
-            _scenarioSimulatorClient.OnFixedUpdate();
-        }
+      AwsimRos2Node.Initialize("AWSIM", TimeSourceType.External);
+      _clockRos2Publisher.Initialize();
+      _scenarioSimulatorClient.Initialize();
     }
+
+    void Update()
+    {
+      _clockRos2Publisher.OnUpdate();
+      _scenarioSimulatorClient.OnUpdate();
+    }
+
+    void FixedUpdate()
+    {
+      _scenarioSimulatorClient.OnFixedUpdate();
+    }
+  }
 }

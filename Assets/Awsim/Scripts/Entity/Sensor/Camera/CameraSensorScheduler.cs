@@ -17,41 +17,41 @@ using UnityEngine;
 
 namespace Awsim.Entity
 {
-    public class CameraSensorScheduler : MonoBehaviour
+  public class CameraSensorScheduler : MonoBehaviour
+  {
+    [SerializeField] Component[] _schedulableCameraSensorComponents = null;
+    ICameraSensor[] _schedulableCameraSensors = null;
+
+    [SerializeField] int _outputHz = 10;
+
+    public void Initialize()
     {
-        [SerializeField] Component[] _schedulableCameraSensorComponents = null;
-        ICameraSensor[] _schedulableCameraSensors = null;
+      // Get ICameraSensor interface from Component.
+      _schedulableCameraSensors = new ICameraSensor[_schedulableCameraSensorComponents.Length];
+      for (int i = 0; i < _schedulableCameraSensorComponents.Length; i++)
+      {
+        _schedulableCameraSensors[i] = _schedulableCameraSensorComponents[i].GetComponent<ICameraSensor>();
+      }
 
-        [SerializeField] int _outputHz = 10;
+      // Initialize camera sensor.
+      foreach (var e in _schedulableCameraSensors)
+        e.Initialize();
 
-        public void Initialize()
-        {
-            // Get ICameraSensor interface from Component.
-            _schedulableCameraSensors = new ICameraSensor[_schedulableCameraSensorComponents.Length];
-            for (int i = 0; i < _schedulableCameraSensorComponents.Length; i++)
-            {
-                _schedulableCameraSensors[i] = _schedulableCameraSensorComponents[i].GetComponent<ICameraSensor>();
-            }
-
-            // Initialize camera sensor.
-            foreach (var e in _schedulableCameraSensors)
-                e.Initialize();
-
-            StartCoroutine(SequentialRender());         // TODO: batch rendering.
-        }
-
-        IEnumerator SequentialRender()
-        {
-            while (true)
-            {
-                for (int i = 0; i < _schedulableCameraSensors.Length; i++)
-                {
-                    _schedulableCameraSensors[i].DoRender();
-                    yield return null;                          // wait for 1 frame
-                }
-
-                yield return new WaitForSeconds(1f / _outputHz);
-            }
-        }
+      StartCoroutine(SequentialRender());         // TODO: batch rendering.
     }
+
+    IEnumerator SequentialRender()
+    {
+      while (true)
+      {
+        for (int i = 0; i < _schedulableCameraSensors.Length; i++)
+        {
+          _schedulableCameraSensors[i].DoRender();
+          yield return null;                          // wait for 1 frame
+        }
+
+        yield return new WaitForSeconds(1f / _outputHz);
+      }
+    }
+  }
 }

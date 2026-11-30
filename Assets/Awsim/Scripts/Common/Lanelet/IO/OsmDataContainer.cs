@@ -16,11 +16,11 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    public class OsmDataContainer : ScriptableObject
-    {
-        [SerializeField]
-        private OsmData _osmData;
+  public class OsmDataContainer : ScriptableObject
+  {
+    [SerializeField]
+    private OsmData _osmData;
 
-        public OsmData Data { get => _osmData; set => _osmData = value; }
-    }
+    public OsmData Data { get => _osmData; set => _osmData = value; }
+  }
 }

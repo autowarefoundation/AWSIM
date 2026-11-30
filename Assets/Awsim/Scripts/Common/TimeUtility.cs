@@ -14,22 +14,22 @@
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Utility class for Time.
+  /// </summary>
+  public static class TimeUtility
+  {
     /// <summary>
-    /// Utility class for Time.
+    /// Split into seconds and nanoseconds from total seconds.
     /// </summary>
-    public static class TimeUtility
+    /// <param name="secondIn">total seconds.</param>
+    /// <param name="seconds">output seconds.</param>
+    /// <param name="nanoseconds">output nano seconds.</param>
+    public static void TimeFromTotalSeconds(in double secondIn, out int seconds, out uint nanoseconds)
     {
-        /// <summary>
-        /// Split into seconds and nanoseconds from total seconds.
-        /// </summary>
-        /// <param name="secondIn">total seconds.</param>
-        /// <param name="seconds">output seconds.</param>
-        /// <param name="nanoseconds">output nano seconds.</param>
-        public static void TimeFromTotalSeconds(in double secondIn, out int seconds, out uint nanoseconds)
-        {
-            long nanosec = (long)(secondIn * 1e9);
-            seconds = (int)(nanosec / 1000000000);
-            nanoseconds = (uint)(nanosec % 1000000000);
-        }
+      long nanosec = (long)(secondIn * 1e9);
+      seconds = (int)(nanosec / 1000000000);
+      nanoseconds = (uint)(nanosec % 1000000000);
     }
+  }
 }

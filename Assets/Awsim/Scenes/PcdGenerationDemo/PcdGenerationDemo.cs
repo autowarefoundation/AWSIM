@@ -18,37 +18,37 @@ using UnityEngine;
 
 namespace Awsim.Scene.PcdGenerationDemo
 {
-    public class PcdGenerationDemo : MonoBehaviour
+  public class PcdGenerationDemo : MonoBehaviour
+  {
+    [SerializeField] PcdGenerator _pcdGenerator;
+    [SerializeField] FollowCamera _followCamera;
+
+
+
+    void Start()
     {
-        [SerializeField] PcdGenerator _pcdGenerator;
-        [SerializeField] FollowCamera _followCamera;
+      AwsimRos2Node.Initialize();     // For point cloud time stamp.
+      _pcdGenerator.Initialize();
+      _followCamera.Initialize();
+      _pcdGenerator.OnPcdSaved += HandlePcdSaved;
+    }
 
+    void Update()
+    {
+      if (!_pcdGenerator.enabled)
+      {
+        return;
+      }
+      _pcdGenerator.OnUpdate();
+      _followCamera.OnUpdate();
+    }
 
-
-        void Start()
-        {
-            AwsimRos2Node.Initialize();     // For point cloud time stamp.
-            _pcdGenerator.Initialize();
-            _followCamera.Initialize();
-            _pcdGenerator.OnPcdSaved += HandlePcdSaved;
-        }
-
-        void Update()
-        {
-            if (!_pcdGenerator.enabled)
-            {
-                return;
-            }
-            _pcdGenerator.OnUpdate();
-            _followCamera.OnUpdate();
-        }
-
-        void HandlePcdSaved()
-        {
-            Debug.Log("Exiting the scene...");
+    void HandlePcdSaved()
+    {
+      Debug.Log("Exiting the scene...");
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #endif
-        }
     }
+  }
 }

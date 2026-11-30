@@ -17,17 +17,17 @@ using UnityEngine;
 
 namespace Awsim.UI
 {
-    /// <summary>
-    /// Display AWSIM version information.
-    /// </summary>
-    public class AwsimVersionUIWindow : UIWindow
-    {
-        [Header("AwsimInformationUI settings")]
-        [SerializeField] TMP_Text _versionText;
+  /// <summary>
+  /// Display AWSIM version information.
+  /// </summary>
+  public class AwsimVersionUIWindow : UIWindow
+  {
+    [Header("AwsimInformationUI settings")]
+    [SerializeField] TMP_Text _versionText;
 
-        public override void OnStart()
-        {
-            _versionText.text = "AWSIM v " + Application.version;
-        }
+    public override void OnStart()
+    {
+      _versionText.text = "AWSIM v " + Application.version;
     }
+  }
 }

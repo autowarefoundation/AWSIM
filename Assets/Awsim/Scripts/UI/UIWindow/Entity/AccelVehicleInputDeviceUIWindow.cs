@@ -19,54 +19,54 @@ using UnityEngine;
 
 namespace Awsim.UI
 {
-    public class AccelVehicleInputDeviceUIWindow : UIWindow
+  public class AccelVehicleInputDeviceUIWindow : UIWindow
+  {
+    public AccelVehicleControlModeBasedInputter ControlModeBasedInputter
     {
-        public AccelVehicleControlModeBasedInputter ControlModeBasedInputter
+      get => _controlModeBasedInputter;
+      set
+      {
+        _controlModeBasedInputter = value;
+        if (_initialized)
         {
-            get => _controlModeBasedInputter;
-            set
-            {
-                _controlModeBasedInputter = value;
-                if (_initialized)
-                {
-                    SetDropdownOptionsByProvider();
-                    SetDropdownValueByProvider();
-                    _dropdown.value = 0;
-                }
-            }
+          SetDropdownOptionsByProvider();
+          SetDropdownValueByProvider();
+          _dropdown.value = 0;
         }
-
-        [SerializeField] TMP_Dropdown _dropdown = null;
-        AccelVehicleControlModeBasedInputter _controlModeBasedInputter = null;
-
-        bool _initialized = false;
-
-        public override void OnStart()
-        {
-            if (ControlModeBasedInputter != null)
-            {
-                SetDropdownOptionsByProvider();
-                SetDropdownValueByProvider();
-            }
-
-            _dropdown.onValueChanged.AddListener(x =>
-            {
-                _controlModeBasedInputter.SetActiveManuallyInputIndex(x);
-            });
-
-            _initialized = true;
-        }
-
-        void SetDropdownOptionsByProvider()
-        {
-            _dropdown.ClearOptions();
-            var optionDataList = ControlModeBasedInputter.ManuallyInputs.Select(x => new TMP_Dropdown.OptionData(x.Name)).ToList();
-            _dropdown.AddOptions(optionDataList);
-        }
-
-        void SetDropdownValueByProvider()
-        {
-            _dropdown.value = _controlModeBasedInputter.ActiveManuallyInputIndex;
-        }
+      }
     }
+
+    [SerializeField] TMP_Dropdown _dropdown = null;
+    AccelVehicleControlModeBasedInputter _controlModeBasedInputter = null;
+
+    bool _initialized = false;
+
+    public override void OnStart()
+    {
+      if (ControlModeBasedInputter != null)
+      {
+        SetDropdownOptionsByProvider();
+        SetDropdownValueByProvider();
+      }
+
+      _dropdown.onValueChanged.AddListener(x =>
+      {
+        _controlModeBasedInputter.SetActiveManuallyInputIndex(x);
+      });
+
+      _initialized = true;
+    }
+
+    void SetDropdownOptionsByProvider()
+    {
+      _dropdown.ClearOptions();
+      var optionDataList = ControlModeBasedInputter.ManuallyInputs.Select(x => new TMP_Dropdown.OptionData(x.Name)).ToList();
+      _dropdown.AddOptions(optionDataList);
+    }
+
+    void SetDropdownValueByProvider()
+    {
+      _dropdown.value = _controlModeBasedInputter.ActiveManuallyInputIndex;
+    }
+  }
 }

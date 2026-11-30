@@ -17,27 +17,27 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    [Serializable]
-    public class Mgrs
+  [Serializable]
+  public class Mgrs
+  {
+    /// <summary>
+    /// Reference point of MGRS coordinate system.
+    /// </summary>
+    public Vector3 Position => _position;
+
+    /// <summary>
+    /// MGRS Grid Zone. (e.g. Tokyo is "54SUE")
+    /// </summary>
+    /// <see href="https://maps.gsi.go.jp/#9/35.499810/138.854828/&base=std&ls=std&disp=1&vs=c1g1j0h0k0l0u1t0z0r0s0m0f1"></see>
+    public string GridZone => _gridZone;
+
+    [SerializeField] Vector3 _position;
+    [SerializeField] string _gridZone;
+
+    public Mgrs(Vector3 position, string gridZone)
     {
-        /// <summary>
-        /// Reference point of MGRS coordinate system.
-        /// </summary>
-        public Vector3 Position => _position;
-
-        /// <summary>
-        /// MGRS Grid Zone. (e.g. Tokyo is "54SUE")
-        /// </summary>
-        /// <see href="https://maps.gsi.go.jp/#9/35.499810/138.854828/&base=std&ls=std&disp=1&vs=c1g1j0h0k0l0u1t0z0r0s0m0f1"></see>
-        public string GridZone => _gridZone;
-
-        [SerializeField] Vector3 _position;
-        [SerializeField] string _gridZone;
-
-        public Mgrs(Vector3 position, string gridZone)
-        {
-            this._position = position;
-            this._gridZone = gridZone;
-        }
+      this._position = position;
+      this._gridZone = gridZone;
     }
+  }
 }

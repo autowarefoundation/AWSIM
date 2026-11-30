@@ -17,45 +17,45 @@ using ROS2;
 
 namespace Awsim.Common
 {
-    /// <summary>
-    /// A thread-safe timesource class that provides simulation time based on the dot net system utc time.
-    /// This time source takes into account the value of the simulation timescale and
-    /// starts at zero value when the simulation is started.
-    /// </summary>
-    public class DotNetSimulationTimeSource : ITimeSource
+  /// <summary>
+  /// A thread-safe timesource class that provides simulation time based on the dot net system utc time.
+  /// This time source takes into account the value of the simulation timescale and
+  /// starts at zero value when the simulation is started.
+  /// </summary>
+  public class DotNetSimulationTimeSource : ITimeSource
+  {
+    DateTime _prevDateTime;
+    double _time;
+    bool _hasStarted = false;
+
+    readonly object _lockObject = new object();
+
+    public DotNetSimulationTimeSource()
     {
-        DateTime _prevDateTime;
-        double _time;
-        bool _hasStarted = false;
-
-        readonly object _lockObject = new object();
-
-        public DotNetSimulationTimeSource()
-        {
-            _hasStarted = false;
-        }
-
-        public void GetTime(out int seconds, out uint nanoseconds)
-        {
-            lock (_lockObject)
-            {
-                DateTime currDateTime = DateTime.UtcNow;
-
-                if (!_hasStarted)
-                {
-                    _hasStarted = true;
-                    _time = 0.0;
-
-                    _prevDateTime = currDateTime;
-                }
-
-                TimeSpan timeSpan = currDateTime - _prevDateTime;
-                _prevDateTime = currDateTime;
-
-                _time += timeSpan.TotalMilliseconds * 0.001f * ThreadSafeTime.TimeScale;
-                TimeUtility.TimeFromTotalSeconds(_time, out seconds, out nanoseconds);
-            }
-        }
+      _hasStarted = false;
     }
+
+    public void GetTime(out int seconds, out uint nanoseconds)
+    {
+      lock (_lockObject)
+      {
+        DateTime currDateTime = DateTime.UtcNow;
+
+        if (!_hasStarted)
+        {
+          _hasStarted = true;
+          _time = 0.0;
+
+          _prevDateTime = currDateTime;
+        }
+
+        TimeSpan timeSpan = currDateTime - _prevDateTime;
+        _prevDateTime = currDateTime;
+
+        _time += timeSpan.TotalMilliseconds * 0.001f * ThreadSafeTime.TimeScale;
+        TimeUtility.TimeFromTotalSeconds(_time, out seconds, out nanoseconds);
+      }
+    }
+  }
 
 }

@@ -16,15 +16,15 @@
 
 namespace Awsim.Common
 {
-    /// <summary>
-    /// Type of time source.
-    /// </summary>
-    public enum TimeSourceType
-    {
-        Unity = 0,
-        External = 1,
-        DotnetSystem = 2,
-        DotnetSimulation = 3,
-        Ros2 = 4,
-    }
+  /// <summary>
+  /// Type of time source.
+  /// </summary>
+  public enum TimeSourceType
+  {
+    Unity = 0,
+    External = 1,
+    DotnetSystem = 2,
+    DotnetSimulation = 3,
+    Ros2 = 4,
+  }
 }

@@ -18,17 +18,17 @@ using UnityEngine;
 
 namespace Awsim.Entity
 {
-    public class LaneletTrafficLight : TrafficLight
+  public class LaneletTrafficLight : TrafficLight
+  {
+    [Serializable]
+    public class TrafficLightLaneletId
     {
-        [Serializable]
-        public class TrafficLightLaneletId
-        {
-            public const int InitWayId = 0;
-            public long wayId = InitWayId;
-            public List<long> relationId = new List<long>();
-        }
-
-        [Header("Lanelet Id Settings")]
-        public TrafficLightLaneletId LaneletId;
+      public const int InitWayId = 0;
+      public long wayId = InitWayId;
+      public List<long> relationId = new List<long>();
     }
+
+    [Header("Lanelet Id Settings")]
+    public TrafficLightLaneletId LaneletId;
+  }
 }
