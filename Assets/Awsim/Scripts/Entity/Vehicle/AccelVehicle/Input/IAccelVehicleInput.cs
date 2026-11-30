@@ -16,22 +16,22 @@
 
 namespace Awsim.Entity
 {
-    public interface IAccelVehicleInput
-    {
-        public string Name { get; }
+  public interface IAccelVehicleInput
+  {
+    public string Name { get; }
 
-        public float AccelerationInput { get; }
+    public float AccelerationInput { get; }
 
-        public float SteerAngleInput { get; }
+    public float SteerAngleInput { get; }
 
-        public Gear GearInput { get; }
+    public Gear GearInput { get; }
 
-        public TurnIndicators TurnIndicatorsInput { get; }
+    public TurnIndicators TurnIndicatorsInput { get; }
 
-        public HazardLights HazardLightsInput { get; }
+    public HazardLights HazardLightsInput { get; }
 
-        public bool SwitchAutonomous { get; }
+    public bool SwitchAutonomous { get; }
 
-        public bool UpdateInputs();     // TODO: It might be better to return overridden controls with enum instead of bool.
-    }
+    public bool UpdateInputs();     // TODO: It might be better to return overridden controls with enum instead of bool.
+  }
 }

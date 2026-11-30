@@ -18,35 +18,35 @@ using Awsim.Entity;
 
 namespace Awsim.UI
 {
-    public class AccelVehicleInformationUIWindow : UIWindow
+  public class AccelVehicleInformationUIWindow : UIWindow
+  {
+    public IReadOnlyAccelVehicle Vehicle { get; set; }
+    public AccelVehicleControlModeBasedInputter ControlModeBasedInputter { get; set; }
+    [SerializeField] TMP_Text _text;
+
+    public override void OnUpdate()
     {
-        public IReadOnlyAccelVehicle Vehicle { get; set; }
-        public AccelVehicleControlModeBasedInputter ControlModeBasedInputter { get; set; }
-        [SerializeField] TMP_Text _text;
+      if (Shown == false)
+        return;
 
-        public override void OnUpdate()
-        {
-            if (Shown == false)
-                return;
+      string str = "";
 
-            string str = "";
+      if (Vehicle == null)
+        str = "none vehicle";
 
-            if (Vehicle == null)
-                str = "none vehicle";
+      str = "--- Input --- \n"
+          + "Acceleration input (m/s^2)    : " + Vehicle.AccelerationInput.ToString("F2") + "\n"
+          + "Steer tire angle input (deg.) : " + Vehicle.SteerTireAngleInput.ToString("F2") + "\n\n"
+          + "--- State --- \n"
+          + "Acceleration (m/s^2)          : " + Vehicle.LocalAcceleration.z.ToString("F2") + "\n"
+          + "Steer tire angle (deg.)       : " + Vehicle.SteerTireAngle.ToString("F2") + "\n"
+          + "Gear                          : " + Vehicle.Gear + "\n"
+          + "Turn indicators               : " + Vehicle.TurnIndicators + "\n"
+          + "Hazard lights                 : " + Vehicle.HazardLights + "\n"
+          + "Control mode                  : " + ControlModeBasedInputter.ControlMode + "\n"
+          + "Speed (m/s)                   : " + Vehicle.Speed + "\n";
 
-            str = "--- Input --- \n"
-                + "Acceleration input (m/s^2)    : " + Vehicle.AccelerationInput.ToString("F2") + "\n"
-                + "Steer tire angle input (deg.) : " + Vehicle.SteerTireAngleInput.ToString("F2") + "\n\n"
-                + "--- State --- \n"
-                + "Acceleration (m/s^2)          : " + Vehicle.LocalAcceleration.z.ToString("F2") + "\n"
-                + "Steer tire angle (deg.)       : " + Vehicle.SteerTireAngle.ToString("F2") + "\n"
-                + "Gear                          : " + Vehicle.Gear + "\n"
-                + "Turn indicators               : " + Vehicle.TurnIndicators + "\n"
-                + "Hazard lights                 : " + Vehicle.HazardLights + "\n"
-                + "Control mode                  : " + ControlModeBasedInputter.ControlMode + "\n"
-                + "Speed (m/s)                   : " + Vehicle.Speed + "\n";
-
-            _text.text = str;
-        }
+      _text.text = str;
     }
+  }
 }

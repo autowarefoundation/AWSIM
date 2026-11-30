@@ -16,29 +16,29 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    [System.Serializable]
-    public class GeoCoordinate
+  [System.Serializable]
+  public class GeoCoordinate
+  {
+    public double Latitude => _latitude;
+    public double Longitude => _longitude;
+    public double Altitude => _altitude;
+
+    [SerializeField] double _latitude;
+    [SerializeField] double _longitude;
+    [SerializeField] double _altitude;
+
+    public GeoCoordinate()
     {
-        public double Latitude => _latitude;
-        public double Longitude => _longitude;
-        public double Altitude => _altitude;
-
-        [SerializeField] double _latitude;
-        [SerializeField] double _longitude;
-        [SerializeField] double _altitude;
-
-        public GeoCoordinate()
-        {
-            _latitude = 0;
-            _longitude = 0;
-            _altitude = 0;
-        }
-
-        public GeoCoordinate(double latitude, double longitude, double altitude)
-        {
-            this._latitude = latitude;
-            this._longitude = longitude;
-            this._altitude = altitude;
-        }
+      _latitude = 0;
+      _longitude = 0;
+      _altitude = 0;
     }
+
+    public GeoCoordinate(double latitude, double longitude, double altitude)
+    {
+      this._latitude = latitude;
+      this._longitude = longitude;
+      this._altitude = altitude;
+    }
+  }
 }

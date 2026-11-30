@@ -17,57 +17,57 @@ using UnityEngine;
 
 namespace Awsim.Common.Editor
 {
-    public class LaneletBoundsVisualizerWindow : EditorWindow
+  public class LaneletBoundsVisualizerWindow : EditorWindow
+  {
+    [SerializeField] private OsmDataContainer osm;
+    [SerializeField] private LaneletBoundsVisualizer.WaypointSettings waypointSettings = LaneletBoundsVisualizer.WaypointSettings.Default();
+    [SerializeField] GameObject _holderGameObject;
+    private SerializedObject serializedObject;
+
+    [MenuItem("AWSIM/Common/LaneletBoundsVisualizer")]
+    private static void ShowWindow()
     {
-        [SerializeField] private OsmDataContainer osm;
-        [SerializeField] private LaneletBoundsVisualizer.WaypointSettings waypointSettings = LaneletBoundsVisualizer.WaypointSettings.Default();
-        [SerializeField] GameObject _holderGameObject;
-        private SerializedObject serializedObject;
-
-        [MenuItem("AWSIM/Common/LaneletBoundsVisualizer")]
-        private static void ShowWindow()
-        {
-            var window = GetWindow(typeof(LaneletBoundsVisualizerWindow), true, "LaneletBoundsVisualizer");
-            window.Show();
-        }
-
-        private void OnEnable()
-        {
-            serializedObject = new SerializedObject(this);
-        }
-
-        private void OnGUI()
-        {
-            serializedObject.Update();
-
-            // Input fields
-            var osmProperty = serializedObject.FindProperty("osm");
-            EditorGUILayout.PropertyField(osmProperty, true);
-            var settingsProperty = serializedObject.FindProperty("waypointSettings");
-            settingsProperty.isExpanded = true;
-            EditorGUILayout.PropertyField(settingsProperty, true);
-            var holderGameObjectProperty = serializedObject.FindProperty("_holderGameObject");
-            EditorGUILayout.PropertyField(holderGameObjectProperty, true);
-
-            serializedObject.ApplyModifiedProperties();
-
-            var referencePoint = MgrsPosition.Instance.Mgrs.Position;
-
-            if (GUILayout.Button("Load with Waypoint Setting"))
-            {
-                //var referencePoint = Environment.Instance.MgrsOffsetPosition;
-                var loader = new LaneletBoundsVisualizer();
-                loader.SetWaypointSettings(waypointSettings);
-
-                loader.Load(osm.Data, referencePoint, _holderGameObject, false);
-            }
-            else if (GUILayout.Button("Load Raw Data"))
-            {
-                var loader = new LaneletBoundsVisualizer();
-                loader.SetWaypointSettings(waypointSettings);
-
-                loader.Load(osm.Data, referencePoint, _holderGameObject, true);
-            }
-        }
+      var window = GetWindow(typeof(LaneletBoundsVisualizerWindow), true, "LaneletBoundsVisualizer");
+      window.Show();
     }
+
+    private void OnEnable()
+    {
+      serializedObject = new SerializedObject(this);
+    }
+
+    private void OnGUI()
+    {
+      serializedObject.Update();
+
+      // Input fields
+      var osmProperty = serializedObject.FindProperty("osm");
+      EditorGUILayout.PropertyField(osmProperty, true);
+      var settingsProperty = serializedObject.FindProperty("waypointSettings");
+      settingsProperty.isExpanded = true;
+      EditorGUILayout.PropertyField(settingsProperty, true);
+      var holderGameObjectProperty = serializedObject.FindProperty("_holderGameObject");
+      EditorGUILayout.PropertyField(holderGameObjectProperty, true);
+
+      serializedObject.ApplyModifiedProperties();
+
+      var referencePoint = MgrsPosition.Instance.Mgrs.Position;
+
+      if (GUILayout.Button("Load with Waypoint Setting"))
+      {
+        //var referencePoint = Environment.Instance.MgrsOffsetPosition;
+        var loader = new LaneletBoundsVisualizer();
+        loader.SetWaypointSettings(waypointSettings);
+
+        loader.Load(osm.Data, referencePoint, _holderGameObject, false);
+      }
+      else if (GUILayout.Button("Load Raw Data"))
+      {
+        var loader = new LaneletBoundsVisualizer();
+        loader.SetWaypointSettings(waypointSettings);
+
+        loader.Load(osm.Data, referencePoint, _holderGameObject, true);
+      }
+    }
+  }
 }

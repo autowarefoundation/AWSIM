@@ -20,48 +20,48 @@ using System.Collections;
 
 namespace Awsim.UI
 {
-    public class TrafficSettingsUIWindow : UIWindow
+  public class TrafficSettingsUIWindow : UIWindow
+  {
+    public TrafficSimulator TrafficSimulator { get; set; }
+
+    [SerializeField] TMP_InputField _seedInputField = null;
+    [SerializeField] TMP_InputField _maxVehicleCountInputField = null;
+    [SerializeField] GameObject _appliedTextGameObject = null;
+
+    int _seed = 0;
+    int _macVehicleCount = 0;
+
+    public override void OnStart()
     {
-        public TrafficSimulator TrafficSimulator { get; set; }
+      _seed = TrafficSimulator.Seed;
+      _macVehicleCount = TrafficSimulator.MaxVehicleCount;
 
-        [SerializeField] TMP_InputField _seedInputField = null;
-        [SerializeField] TMP_InputField _maxVehicleCountInputField = null;
-        [SerializeField] GameObject _appliedTextGameObject = null;
+      _seedInputField.text = _seed.ToString();
 
-        int _seed = 0;
-        int _macVehicleCount = 0;
-
-        public override void OnStart()
-        {
-            _seed = TrafficSimulator.Seed;
-            _macVehicleCount = TrafficSimulator.MaxVehicleCount;
-
-            _seedInputField.text = _seed.ToString();
-
-            _maxVehicleCountInputField.text = _macVehicleCount.ToString();
-        }
-
-        public void RestartTrafficSimulation()
-        {
-            if (_seedInputField.text == string.Empty)
-                _seedInputField.text = _seed.ToString();
-
-            if (_maxVehicleCountInputField.text == string.Empty)
-                _maxVehicleCountInputField.text = _macVehicleCount.ToString();
-
-            _seed = Int32.Parse(_seedInputField.text);
-            _macVehicleCount = Int32.Parse(_maxVehicleCountInputField.text);
-
-            TrafficSimulator.Restart(_seed, _macVehicleCount);
-
-            StartCoroutine(ShowAppriedText());
-
-            IEnumerator ShowAppriedText()
-            {
-                _appliedTextGameObject.SetActive(true);
-                yield return new WaitForSecondsRealtime(3f);
-                _appliedTextGameObject.SetActive(false);
-            }
-        }
+      _maxVehicleCountInputField.text = _macVehicleCount.ToString();
     }
+
+    public void RestartTrafficSimulation()
+    {
+      if (_seedInputField.text == string.Empty)
+        _seedInputField.text = _seed.ToString();
+
+      if (_maxVehicleCountInputField.text == string.Empty)
+        _maxVehicleCountInputField.text = _macVehicleCount.ToString();
+
+      _seed = Int32.Parse(_seedInputField.text);
+      _macVehicleCount = Int32.Parse(_maxVehicleCountInputField.text);
+
+      TrafficSimulator.Restart(_seed, _macVehicleCount);
+
+      StartCoroutine(ShowAppriedText());
+
+      IEnumerator ShowAppriedText()
+      {
+        _appliedTextGameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(3f);
+        _appliedTextGameObject.SetActive(false);
+      }
+    }
+  }
 }

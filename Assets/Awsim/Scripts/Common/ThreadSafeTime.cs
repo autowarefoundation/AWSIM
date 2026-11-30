@@ -16,65 +16,65 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Sync unity's time to thread-safe.
+  /// </summary>
+  public static class ThreadSafeTime
+  {
     /// <summary>
-    /// Sync unity's time to thread-safe.
+    /// Synchronized Time.timeAsDouble.
     /// </summary>
-    public static class ThreadSafeTime
+    public static double TimeAsDouble
     {
-        /// <summary>
-        /// Synchronized Time.timeAsDouble.
-        /// </summary>
-        public static double TimeAsDouble
+      get
+      {
+        lock (_timeAsDoubleLockObject)
         {
-            get
-            {
-                lock (_timeAsDoubleLockObject)
-                {
-                    return _timeAsDouble;
-                }
-            }
+          return _timeAsDouble;
         }
-
-        /// <summary>
-        /// Synchronized Time.timeScale.
-        /// </summary>
-        public static float TimeScale
-        {
-            get
-            {
-                lock (_timeScaleLockObject)
-                {
-                    return _timeScale;
-                }
-            }
-        }
-
-        static readonly object _timeAsDoubleLockObject = new object();
-        static readonly object _timeScaleLockObject = new object();
-        static double _timeAsDouble = 0.0f;
-        static float _timeScale = 1.0f;
-
-        /// <summary>
-        /// Synchronize the value of the timeAsDouble variable with the Time.timeAsDouble from the Unity thread.
-        /// </summary>
-        public static void SyncTimeAsDouble()
-        {
-            lock (_timeAsDoubleLockObject)
-            {
-                _timeAsDouble = Time.timeAsDouble;
-            }
-        }
-
-
-        /// <summary>
-        /// Synchronize the value of the timeScale variable with the Time.timeScale from the Unity thread.
-        /// </summary>
-        public static void SyncTimeScale()
-        {
-            lock (_timeScaleLockObject)
-            {
-                _timeScale = Time.timeScale;
-            }
-        }
+      }
     }
+
+    /// <summary>
+    /// Synchronized Time.timeScale.
+    /// </summary>
+    public static float TimeScale
+    {
+      get
+      {
+        lock (_timeScaleLockObject)
+        {
+          return _timeScale;
+        }
+      }
+    }
+
+    static readonly object _timeAsDoubleLockObject = new object();
+    static readonly object _timeScaleLockObject = new object();
+    static double _timeAsDouble = 0.0f;
+    static float _timeScale = 1.0f;
+
+    /// <summary>
+    /// Synchronize the value of the timeAsDouble variable with the Time.timeAsDouble from the Unity thread.
+    /// </summary>
+    public static void SyncTimeAsDouble()
+    {
+      lock (_timeAsDoubleLockObject)
+      {
+        _timeAsDouble = Time.timeAsDouble;
+      }
+    }
+
+
+    /// <summary>
+    /// Synchronize the value of the timeScale variable with the Time.timeScale from the Unity thread.
+    /// </summary>
+    public static void SyncTimeScale()
+    {
+      lock (_timeScaleLockObject)
+      {
+        _timeScale = Time.timeScale;
+      }
+    }
+  }
 }

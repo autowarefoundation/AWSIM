@@ -14,16 +14,16 @@
 
 namespace Awsim.Entity
 {
-    /// <summary>
-    /// Autoware's Gear.
-    /// </summary>
-    /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/GearCommand.msg"/>
-    /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/GearReport.msg"/>
-    public enum Gear
-    {
-        Parking = 0,
-        Reverse = 1,
-        Neutral = 2,
-        Drive = 3
-    }
+  /// <summary>
+  /// Autoware's Gear.
+  /// </summary>
+  /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/GearCommand.msg"/>
+  /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/GearReport.msg"/>
+  public enum Gear
+  {
+    Parking = 0,
+    Reverse = 1,
+    Neutral = 2,
+    Drive = 3
+  }
 }

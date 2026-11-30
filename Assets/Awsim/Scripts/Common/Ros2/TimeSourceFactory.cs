@@ -16,38 +16,38 @@ using ROS2;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Factory class for TimeSource.
+  /// </summary>
+  public static class TimeSourceFactory
+  {
     /// <summary>
-    /// Factory class for TimeSource.
+    /// Generate each TimeSource from the selected TimeSourceType.
     /// </summary>
-    public static class TimeSourceFactory
+    /// <param name="timeSourceType">Type of time source to be generated.</param>
+    /// <returns></returns>
+    public static ITimeSource GetTimeSource(TimeSourceType timeSourceType)
     {
-        /// <summary>
-        /// Generate each TimeSource from the selected TimeSourceType.
-        /// </summary>
-        /// <param name="timeSourceType">Type of time source to be generated.</param>
-        /// <returns></returns>
-        public static ITimeSource GetTimeSource(TimeSourceType timeSourceType)
-        {
-            if (timeSourceType == TimeSourceType.Unity)
-            {
-                return new UnityTimeSource();
-            }
-            else if (timeSourceType == TimeSourceType.External)
-            {
-                return new ExternalTimeSource();
-            }
-            else if (timeSourceType == TimeSourceType.DotnetSystem)
-            {
-                return new DotNetSystemTimeSource();
-            }
-            else if (timeSourceType == TimeSourceType.DotnetSimulation)
-            {
-                return new DotNetSimulationTimeSource();
-            }
-            else
-            {
-                return new ROS2TimeSource();
-            }
-        }
+      if (timeSourceType == TimeSourceType.Unity)
+      {
+        return new UnityTimeSource();
+      }
+      else if (timeSourceType == TimeSourceType.External)
+      {
+        return new ExternalTimeSource();
+      }
+      else if (timeSourceType == TimeSourceType.DotnetSystem)
+      {
+        return new DotNetSystemTimeSource();
+      }
+      else if (timeSourceType == TimeSourceType.DotnetSimulation)
+      {
+        return new DotNetSimulationTimeSource();
+      }
+      else
+      {
+        return new ROS2TimeSource();
+      }
     }
+  }
 }

@@ -14,14 +14,14 @@
 
 namespace Awsim.Entity
 {
-    /// <summary>
-    /// Autoware's TurnIndicators.
-    /// </summary>
-    /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/TurnIndicatorsReport.msg"/>
-    public enum TurnIndicators
-    {
-        None = 0,
-        Left = 1,
-        Right = 2,
-    }
+  /// <summary>
+  /// Autoware's TurnIndicators.
+  /// </summary>
+  /// <see cref="https://github.com/autowarefoundation/autoware_msgs/blob/main/autoware_vehicle_msgs/msg/TurnIndicatorsReport.msg"/>
+  public enum TurnIndicators
+  {
+    None = 0,
+    Left = 1,
+    Right = 2,
+  }
 }

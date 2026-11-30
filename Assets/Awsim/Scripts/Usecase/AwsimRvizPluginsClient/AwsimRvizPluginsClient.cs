@@ -18,60 +18,60 @@ using Awsim.Common;
 
 namespace Awsim.Usecase.AwsimRvizPlugins
 {
+  /// <summary>
+  /// Inspector and calling each module of AwsimRvizPlugins
+  /// </summary>
+  public class AwsimRvizPluginsClient : MonoBehaviour
+  {
+    [Header("2D Pose Teleport")]
+    [SerializeField] Transform _egoTransform;
+    [SerializeField] string _egoPositionTopic = "/awsim/awsim_rviz_plugins/pose_teleport/pose_with_covariance";
+
+    [Header("Npc Spawner")]
+    [SerializeField] NpcSpawnerSettings _npcSpawnerSettings;
+
+    [Header("ROS2")]
+    [SerializeField]
+    QosSettings _qosSettings = new QosSettings(ReliabilityPolicy.QOS_POLICY_RELIABILITY_RELIABLE,
+                                               DurabilityPolicy.QOS_POLICY_DURABILITY_VOLATILE,
+                                               HistoryPolicy.QOS_POLICY_HISTORY_KEEP_LAST,
+                                               5);
+
+    PoseTeleport _poseTeleport;
+    NpcSpawner _npcSpawner;
+
     /// <summary>
-    /// Inspector and calling each module of AwsimRvizPlugins
+    /// Initialize qos profile and module of AwsimRvizPlugins
     /// </summary>
-    public class AwsimRvizPluginsClient : MonoBehaviour
+    public void Initialize()
     {
-        [Header("2D Pose Teleport")]
-        [SerializeField] Transform _egoTransform;
-        [SerializeField] string _egoPositionTopic = "/awsim/awsim_rviz_plugins/pose_teleport/pose_with_covariance";
+      var qos = _qosSettings.GetQosProfile();
 
-        [Header("Npc Spawner")]
-        [SerializeField] NpcSpawnerSettings _npcSpawnerSettings;
-
-        [Header("ROS2")]
-        [SerializeField]
-        QosSettings _qosSettings = new QosSettings(ReliabilityPolicy.QOS_POLICY_RELIABILITY_RELIABLE,
-                                                   DurabilityPolicy.QOS_POLICY_DURABILITY_VOLATILE,
-                                                   HistoryPolicy.QOS_POLICY_HISTORY_KEEP_LAST,
-                                                   5);
-
-        PoseTeleport _poseTeleport;
-        NpcSpawner _npcSpawner;
-
-        /// <summary>
-        /// Initialize qos profile and module of AwsimRvizPlugins
-        /// </summary>
-        public void Initialize()
-        {
-            var qos = _qosSettings.GetQosProfile();
-
-            _poseTeleport = new PoseTeleport(_egoTransform, _egoPositionTopic, qos);
-            _npcSpawner = new NpcSpawner(this.transform, _npcSpawnerSettings, qos);
-        }
-
-        public void OnUpdate()
-        {
-            _npcSpawner.OnUpdate();
-        }
-
-        /// <summary>
-        /// Fixed update module of AwsimRvizPlugins
-        /// </summary>
-        public void OnFixedUpdate()
-        {
-            _poseTeleport.OnFixedUpdate();
-            _npcSpawner.OnFixedUpdate();
-        }
-
-        /// <summary>
-        /// Destroy module of AwsimRvizPlugins
-        /// </summary>
-        void OnDestroy()
-        {
-            _poseTeleport.OnDestroy();
-            _npcSpawner.OnDestroy();
-        }
+      _poseTeleport = new PoseTeleport(_egoTransform, _egoPositionTopic, qos);
+      _npcSpawner = new NpcSpawner(this.transform, _npcSpawnerSettings, qos);
     }
+
+    public void OnUpdate()
+    {
+      _npcSpawner.OnUpdate();
+    }
+
+    /// <summary>
+    /// Fixed update module of AwsimRvizPlugins
+    /// </summary>
+    public void OnFixedUpdate()
+    {
+      _poseTeleport.OnFixedUpdate();
+      _npcSpawner.OnFixedUpdate();
+    }
+
+    /// <summary>
+    /// Destroy module of AwsimRvizPlugins
+    /// </summary>
+    void OnDestroy()
+    {
+      _poseTeleport.OnDestroy();
+      _npcSpawner.OnDestroy();
+    }
+  }
 }

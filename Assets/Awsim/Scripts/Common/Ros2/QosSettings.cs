@@ -18,59 +18,59 @@ using ROS2;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// QoS setting class for ROS2.
+  /// </summary>
+  [Serializable]
+  public class QosSettings
+  {
     /// <summary>
-    /// QoS setting class for ROS2.
+    /// ROS2 QoS ReliabilityPolicy.
     /// </summary>
-    [Serializable]
-    public class QosSettings
+    public ReliabilityPolicy ReliabilityPolicy => _reliabilityPolicy;
+
+    /// <summary>
+    /// ROS2 QoS DurabilityPolicy.
+    /// </summary>
+    public DurabilityPolicy DurabilityPolicy => _durabilityPolicy;
+
+    /// <summary>
+    /// ROS2 QoS HistoryPolicy.
+    /// </summary>
+    public HistoryPolicy HistoryPolicy => _historyPolicy;
+
+    /// <summary>
+    /// ROS2 QoS HistoryPolicy depth.
+    /// </summary>
+    public int Depth => _depth;
+
+    [SerializeField] ReliabilityPolicy _reliabilityPolicy;
+    [SerializeField] DurabilityPolicy _durabilityPolicy;
+    [SerializeField] HistoryPolicy _historyPolicy;
+    [SerializeField] int _depth;
+    QualityOfServiceProfile qosProfile = null;
+
+    public QosSettings(ReliabilityPolicy reliabilityPolicy, DurabilityPolicy durabilityPolicy, HistoryPolicy historyPolicy, int depth)
     {
-        /// <summary>
-        /// ROS2 QoS ReliabilityPolicy.
-        /// </summary>
-        public ReliabilityPolicy ReliabilityPolicy => _reliabilityPolicy;
-
-        /// <summary>
-        /// ROS2 QoS DurabilityPolicy.
-        /// </summary>
-        public DurabilityPolicy DurabilityPolicy => _durabilityPolicy;
-
-        /// <summary>
-        /// ROS2 QoS HistoryPolicy.
-        /// </summary>
-        public HistoryPolicy HistoryPolicy => _historyPolicy;
-
-        /// <summary>
-        /// ROS2 QoS HistoryPolicy depth.
-        /// </summary>
-        public int Depth => _depth;
-
-        [SerializeField] ReliabilityPolicy _reliabilityPolicy;
-        [SerializeField] DurabilityPolicy _durabilityPolicy;
-        [SerializeField] HistoryPolicy _historyPolicy;
-        [SerializeField] int _depth;
-        QualityOfServiceProfile qosProfile = null;
-
-        public QosSettings(ReliabilityPolicy reliabilityPolicy, DurabilityPolicy durabilityPolicy, HistoryPolicy historyPolicy, int depth)
-        {
-            this._reliabilityPolicy = reliabilityPolicy;
-            this._durabilityPolicy = durabilityPolicy;
-            this._historyPolicy = historyPolicy;
-            this._depth = depth;
-        }
-
-        /// <summary>
-        /// Get instance of QualityOfServiceProfile.
-        /// </summary>
-        /// <returns>instance of QualityOfServiceProfile</returns>
-        public QualityOfServiceProfile GetQosProfile()
-        {
-            if (qosProfile == null)
-                qosProfile = new QualityOfServiceProfile();
-
-            qosProfile.SetReliability(_reliabilityPolicy);
-            qosProfile.SetDurability(_durabilityPolicy);
-            qosProfile.SetHistory(_historyPolicy, _depth);
-            return qosProfile;
-        }
+      this._reliabilityPolicy = reliabilityPolicy;
+      this._durabilityPolicy = durabilityPolicy;
+      this._historyPolicy = historyPolicy;
+      this._depth = depth;
     }
+
+    /// <summary>
+    /// Get instance of QualityOfServiceProfile.
+    /// </summary>
+    /// <returns>instance of QualityOfServiceProfile</returns>
+    public QualityOfServiceProfile GetQosProfile()
+    {
+      if (qosProfile == null)
+        qosProfile = new QualityOfServiceProfile();
+
+      qosProfile.SetReliability(_reliabilityPolicy);
+      qosProfile.SetDurability(_durabilityPolicy);
+      qosProfile.SetHistory(_historyPolicy, _depth);
+      return qosProfile;
+    }
+  }
 }

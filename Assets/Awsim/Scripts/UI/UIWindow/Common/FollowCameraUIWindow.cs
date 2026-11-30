@@ -18,20 +18,20 @@ using UnityEngine.UI;
 
 namespace Awsim.UI
 {
-    public class FollowCameraUIWindow : UIWindow
+  public class FollowCameraUIWindow : UIWindow
+  {
+    public FollowCamera FollowCamera { get; set; }
+    [SerializeField] Toggle _enableRotateAroundToggle;
+
+    public override void OnStart()
     {
-        public FollowCamera FollowCamera { get; set; }
-        [SerializeField] Toggle _enableRotateAroundToggle;
-
-        public override void OnStart()
-        {
-            _enableRotateAroundToggle.isOn = FollowCamera.EnableRotateAround;
-            _enableRotateAroundToggle.onValueChanged.AddListener(OnToggleValueChanged);
-        }
-
-        void OnToggleValueChanged(bool isOn)
-        {
-            FollowCamera.EnableRotateAround = isOn;
-        }
+      _enableRotateAroundToggle.isOn = FollowCamera.EnableRotateAround;
+      _enableRotateAroundToggle.onValueChanged.AddListener(OnToggleValueChanged);
     }
+
+    void OnToggleValueChanged(bool isOn)
+    {
+      FollowCamera.EnableRotateAround = isOn;
+    }
+  }
 }

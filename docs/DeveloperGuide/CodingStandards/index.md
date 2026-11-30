@@ -41,7 +41,7 @@ Basically, please follow these guidelines for coding.
 
 - A maximum of one statement per line.
 - A maximum of one assignment per statement.
-- Indentation of 4 spaces, no tabs.
+- Indentation of 2 spaces, no tabs.
 - Column limit: around 140. (Not strictly)
 - Yes line break before opening brace.
 - Yes line break between closing brace and `else`.
@@ -68,208 +68,208 @@ using UnityEngine;              // UnityEngine is a C#-dependent namespace.
 using UnityEngine.UI;
 using ROS2;                     // ROS2 is an external ROS2 library available
                                 // in Unity.
-using Awsim.EgoVehicle;  
+using Awsim.EgoVehicle;
 using Awsim.General;
 
 namespace Awsim.Sample.SampleNameScope
 {
-    // Write XML comments in the public attribute.
+  // Write XML comments in the public attribute.
+  /// <summary>
+  /// XML comments.  
+  /// </summary>
+  public interface ISampleInterface // Interfaces start with 'I'
+  {
+    // Methods are PascalCase ...and space after comma.
+    public int Calculate(float value, float exp);
+  }
+
+  /// <summary>
+  /// XML comments.
+  /// </summary>
+  public enum SampleEnum      // Enumerations are PascalCase.
+  {
+    Yes,                    // Enumerators are PascalCase.
+    No,
+  }
+
+  /// <summary>
+  /// XML comments.
+  /// </summary>
+  public class SampleClass    // Classes are PascalCase.
+  {
+    // Group class members in the following order:
+    //     1. Nested classes, enums, delegates and events.
+    //     2. Static, const and readonly fields.
+    //     3. Properties and fields.
+    //     4. Constructors and finalizers.
+    //     5. Methods.
+
     /// <summary>
-    /// XML comments.  
-    /// </summary>
-    public interface ISampleInterface // Interfaces start with 'I'
+    /// XML comments.
+    /// </summary>  
+    // Within the same group, those with public
+    // attributes are described higher.
+    public class InnerPublicClass
     {
-        // Methods are PascalCase ...and space after comma.
-        public int Calculate(float value, float exp);
+      /// <summary>
+      /// XML comments.
+      /// </summary>
+      // Public member variables are PascalCase.
+      // Public member variables are basically properties.
+      // Field initializers are encouraged.
+      public int Foo { get; set; } = 0;
+
+      /// <summary>
+      /// XML comments.
+      /// </summary>
+      // For single line read-only properties,
+      // prefer expression body properties (=>) when possible.
+    }
+    public int Bar => Foo;
+
+    // Private attributes are omitted.
+    class InnerPrivateClass
+    {
+
     }
 
     /// <summary>
     /// XML comments.
     /// </summary>
-    public enum SampleEnum      // Enumerations are PascalCase.
+    // const does not affect naming convention.
+    public const string ConstKey = "ConstKey";
+
+    // protected member variables are _camelCase.
+    protected const string _constKey2 = "ConstKey2";
+
+    // Private member variables are _camelCase.
+    InnerPublicClass _class = null;
+
+    int _value = 0;
+
+    // Arrays are initialized on a single line, if possible.
+    int[] _someShortTable = { 2, 3, 4, };
+
+    // If the element is long, break lines.
+    int[] _someLongTable = new int[3]
     {
-        Yes,                    // Enumerators are PascalCase.
-        No,
-    }
-
-    /// <summary>
-    /// XML comments.
-    /// </summary>
-    public class SampleClass    // Classes are PascalCase.
-    {
-        // Group class members in the following order:
-        //     1. Nested classes, enums, delegates and events.
-        //     2. Static, const and readonly fields.
-        //     3. Properties and fields.
-        //     4. Constructors and finalizers.
-        //     5. Methods.
-
-        /// <summary>
-        /// XML comments.
-        /// </summary>  
-        // Within the same group, those with public
-        // attributes are described higher.
-        public class InnerPublicClass
-        {
-            /// <summary>
-            /// XML comments.
-            /// </summary>
-            // Public member variables are PascalCase.
-            // Public member variables are basically properties.
-            // Field initializers are encouraged.
-            public int Foo { get; set; } = 0;  
-
-            /// <summary>
-            /// XML comments.
-            /// </summary>
-            // For single line read-only properties,
-            // prefer expression body properties (=>) when possible.
-        }
-            public int Bar => Foo;  
-
-        // Private attributes are omitted.
-        class InnerPrivateClass
-        {
-
-        }
-
-        /// <summary>
-        /// XML comments.
-        /// </summary>
-        // const does not affect naming convention.
-        public const string ConstKey = "ConstKey";  
-
-        // protected member variables are _camelCase.
-        protected const string _constKey2 = "ConstKey2";  
-
-        // Private member variables are _camelCase.
-        InnerPublicClass _class = null;
-
-        int _value = 0;  
-
-        // Arrays are initialized on a single line, if possible.
-        int[] _someShortTable = { 2, 3, 4, };  
-
-        // If the element is long, break lines.
-        int[] _someLongTable = new int[3]  
-        {
             2,
             3,
             4,
-        };
+    };
 
-        // Matrices, etc. may break lines for easier comprehension.
-        int[] _matrix = new int[9]  
-        {
+    // Matrices, etc. may break lines for easier comprehension.
+    int[] _matrix = new int[9]
+    {
             0, 1, 2,
             3, 4, 5,
             6, 7, 8
-        };
+    };
 
-        // String uses an empty string instead of null.
-        string _sampleStr = String.Empty;
+    // String uses an empty string instead of null.
+    string _sampleStr = String.Empty;
 
-        /// <summary>
-        /// XML comments.
-        /// </summary>
-        public SampleClass()
-        {
-            _class = new InnerPublicClass
-            {
-                // Object initializer use a 4 space indent.
-                Foo = 1,  
-            };
-        }
-
-        /// <summary>
-        /// XML comments.
-        /// </summary>
-        // No line break before opening brace.
-        public int Add(int addValue, bool useLog)  
-        {
-            // Local variables are camelCase.
-            var resultValue = _value + addValue;  
-
-            if (useLog)
-            {
-                var sign = MathF.Sign(resultValue);
-                var isMinusValue = sign < 0;
-
-                // No space after unary operator and space after 'if'.
-                if (!isMinusValue)  
-                {
-                    Log("Sum is minus value : ", resultValue);
-                }
-                else
-                {
-                    Log("Sum is plus value : ", resultValue);
-                }
-            }
-
-            return resultValue;
-
-            // Use of local functions is recommended.
-            void Log(string prefix, int value)  
-            {
-                Debug.Log(prefix + value);
-            }
-        }
-
-        /// <summary>
-        /// XML comments.
-        /// </summary>
-        public void ExpressionBodies()
-        {
-            // For simple lambdas, fit on one line if possible,
-            // no brackets or braces required.
-            Func<int, int> increment = x => x + 1;
-
-            // A block of lambda expressions is written on a new line.
-            Func<int, int, long> difference1 = (x, y) =>
-            {
-                long diff = (long)x - y;
-                return diff >= 0 ? diff : -diff;
-            };
-        }
-
-        void DoNothing() { }    // Empty blocks may be concise.
-
-        // If possible, wrap arguments
-        // by aligning newlines with the first argument.
-        void LongFunctionNameThatCausesLineWrappingProblems(int ArgumentName,
-                                                            int p1,
-                                                            int p2)
-        {
-
-        }
-
-        // If aligning argument lines with the first argument doesn't fit,
-        // or is difficult to read, wrap all arguments
-        // on new lines with a 4 space indent.
-        void AnotherLongFunctionNameThatCausesLineWrappingProblems(
-            int longArgumentName, int longArgumentName2, int longArgumentName3)
-        {
-
-        }
-
-        void CallingLongFunctionName()
-        {
-            int veryLongArgumentName = 1234;
-            int shortArg = 1;
-            // If possible, wrap arguments
-            // by aligning newlines with the first argument.
-            LongFunctionNameThatCausesLineWrappingProblems(shortArg,
-                                                           shortArg,
-                                                           LongArgumentName);
-
-
-            // If aligning argument lines with the first argument doesn't fit,
-            // or is difficult to read,
-            // wrap all arguments on new lines with a 4 space indent.
-            LongFunctionNameThatCausesLineWrappingProblems(
-                veryLongArgumentName, veryLongArgumentName, LongArgumentName);
-        }
+    /// <summary>
+    /// XML comments.
+    /// </summary>
+    public SampleClass()
+    {
+      _class = new InnerPublicClass
+      {
+        // Object initializer use a 2 space indent.
+        Foo = 1,
+      };
     }
+
+    /// <summary>
+    /// XML comments.
+    /// </summary>
+    // No line break before opening brace.
+    public int Add(int addValue, bool useLog)
+    {
+      // Local variables are camelCase.
+      var resultValue = _value + addValue;
+
+      if (useLog)
+      {
+        var sign = MathF.Sign(resultValue);
+        var isMinusValue = sign < 0;
+
+        // No space after unary operator and space after 'if'.
+        if (!isMinusValue)
+        {
+          Log("Sum is minus value : ", resultValue);
+        }
+        else
+        {
+          Log("Sum is plus value : ", resultValue);
+        }
+      }
+
+      return resultValue;
+
+      // Use of local functions is recommended.
+      void Log(string prefix, int value)
+      {
+        Debug.Log(prefix + value);
+      }
+    }
+
+    /// <summary>
+    /// XML comments.
+    /// </summary>
+    public void ExpressionBodies()
+    {
+      // For simple lambdas, fit on one line if possible,
+      // no brackets or braces required.
+      Func<int, int> increment = x => x + 1;
+
+      // A block of lambda expressions is written on a new line.
+      Func<int, int, long> difference1 = (x, y) =>
+      {
+        long diff = (long)x - y;
+        return diff >= 0 ? diff : -diff;
+      };
+    }
+
+    void DoNothing() { }    // Empty blocks may be concise.
+
+    // If possible, wrap arguments
+    // by aligning newlines with the first argument.
+    void LongFunctionNameThatCausesLineWrappingProblems(int ArgumentName,
+                                                        int p1,
+                                                        int p2)
+    {
+
+    }
+
+    // If aligning argument lines with the first argument doesn't fit,
+    // or is difficult to read, wrap all arguments
+    // on new lines with a 4 space indent.
+    void AnotherLongFunctionNameThatCausesLineWrappingProblems(
+        int longArgumentName, int longArgumentName2, int longArgumentName3)
+    {
+
+    }
+
+    void CallingLongFunctionName()
+    {
+      int veryLongArgumentName = 1234;
+      int shortArg = 1;
+      // If possible, wrap arguments
+      // by aligning newlines with the first argument.
+      LongFunctionNameThatCausesLineWrappingProblems(shortArg,
+                                                     shortArg,
+                                                     LongArgumentName);
+
+
+      // If aligning argument lines with the first argument doesn't fit,
+      // or is difficult to read,
+      // wrap all arguments on new lines with a 4 space indent.
+      LongFunctionNameThatCausesLineWrappingProblems(
+          veryLongArgumentName, veryLongArgumentName, LongArgumentName);
+    }
+  }
 }
 ```
 
@@ -285,20 +285,20 @@ namespace Awsim.Sample.SampleNameScope
   /// </summary>
   public class SampleClass
   {
+    /// <summary>
+    /// XML comments.
+    /// </summary>
+    class InnerClass
+    {
+
       /// <summary>
       /// XML comments.
       /// </summary>
-      class InnerClass
+      public void SampleMethod()
       {
 
-          /// <summary>
-          /// XML comments.
-          /// </summary>
-          public void SampleMethod()
-          {
-
-          }
       }
+    }
 
   }
   ```
@@ -393,8 +393,8 @@ TODO
 // Object initializer syntax
 var x = new SomeClass
 {
-    Property1 = value1,
-    Property2 = value2,
+  Property1 = value1,
+  Property2 = value2,
 };
 
 // Constructor

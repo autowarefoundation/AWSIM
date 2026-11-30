@@ -17,60 +17,60 @@ using Awsim.Entity;
 
 namespace Awsim.Usecase.ScenarioSimulatorConnection
 {
-    // TODO: Allow more flexible sensor configurations to be supported.
-    public class ScenarioEgoVehicle : MonoBehaviour, IScenarioEgoVehicle
+  // TODO: Allow more flexible sensor configurations to be supported.
+  public class ScenarioEgoVehicle : MonoBehaviour, IScenarioEgoVehicle
+  {
+    [Header("Vehicle")]
+    [SerializeField] Transform _vehicleTransform;
+    [SerializeField] AccelVehicle _vehicle;
+    [SerializeField] AccelVehicleVisualEffect _vehicleVisualEffect;
+    [SerializeField] AccelVehicleReportRos2Publisher _vehicleReportRos2Publisher;
+    [SerializeField] AccelVehicleControlModeBasedInputter _controlModeBasedVehicleInputter;
+    [SerializeField] AccelVehicleRos2Input _ros2VehicleInput;
+
+    [Header("Sensor")]
+    [SerializeField] ImuSensor _imuSensor;
+    [SerializeField] ImuRos2Publisher _imuRos2Publisher;
+    [SerializeField] CameraSensorScheduler _cameraSensorScheduler;
+    [SerializeField] CameraSensor _cameraSensor;
+    [SerializeField] CameraRos2Publisher _cameraRos2Publisher;
+    [SerializeField] GnssSensor _gnssSensor;
+    [SerializeField] GnssRos2Publisher _gnssRos2Publisher;
+
+    public void Initialize()
     {
-        [Header("Vehicle")]
-        [SerializeField] Transform _vehicleTransform;
-        [SerializeField] AccelVehicle _vehicle;
-        [SerializeField] AccelVehicleVisualEffect _vehicleVisualEffect;
-        [SerializeField] AccelVehicleReportRos2Publisher _vehicleReportRos2Publisher;
-        [SerializeField] AccelVehicleControlModeBasedInputter _controlModeBasedVehicleInputter;
-        [SerializeField] AccelVehicleRos2Input _ros2VehicleInput;
+      // Vehicle.
+      _vehicle.Initialize();
+      _vehicleVisualEffect.Initialize();
+      _controlModeBasedVehicleInputter.Initialize();
+      _ros2VehicleInput.Initialize();
+      _vehicleReportRos2Publisher.Initialize();
 
-        [Header("Sensor")]
-        [SerializeField] ImuSensor _imuSensor;
-        [SerializeField] ImuRos2Publisher _imuRos2Publisher;
-        [SerializeField] CameraSensorScheduler _cameraSensorScheduler;
-        [SerializeField] CameraSensor _cameraSensor;
-        [SerializeField] CameraRos2Publisher _cameraRos2Publisher;
-        [SerializeField] GnssSensor _gnssSensor;
-        [SerializeField] GnssRos2Publisher _gnssRos2Publisher;
-
-        public void Initialize()
-        {
-            // Vehicle.
-            _vehicle.Initialize();
-            _vehicleVisualEffect.Initialize();
-            _controlModeBasedVehicleInputter.Initialize();
-            _ros2VehicleInput.Initialize();
-            _vehicleReportRos2Publisher.Initialize();
-
-            // Sensor.
-            _imuSensor.Initialize();
-            _imuRos2Publisher.Initialize();
-            _cameraSensorScheduler.Initialize();
-            _cameraRos2Publisher.Initialize();
-            _gnssSensor.Initialize();
-            _gnssRos2Publisher.Initialize();
-        }
-
-        public void OnUpdate()
-        {
-            // Vehicle.
-            _controlModeBasedVehicleInputter.OnUpdate();
-            _vehicle.OnUpdate();
-            _vehicleVisualEffect.OnUpdate();
-        }
-
-        public void OnFixedUpdate()
-        {
-            // Vehicle.
-            _controlModeBasedVehicleInputter.OnFixedUpdate();
-            _vehicle.OnFixedUpdate();
-
-            // Sensor.
-            _imuSensor.OnFixedUpdate();
-        }
+      // Sensor.
+      _imuSensor.Initialize();
+      _imuRos2Publisher.Initialize();
+      _cameraSensorScheduler.Initialize();
+      _cameraRos2Publisher.Initialize();
+      _gnssSensor.Initialize();
+      _gnssRos2Publisher.Initialize();
     }
+
+    public void OnUpdate()
+    {
+      // Vehicle.
+      _controlModeBasedVehicleInputter.OnUpdate();
+      _vehicle.OnUpdate();
+      _vehicleVisualEffect.OnUpdate();
+    }
+
+    public void OnFixedUpdate()
+    {
+      // Vehicle.
+      _controlModeBasedVehicleInputter.OnFixedUpdate();
+      _vehicle.OnFixedUpdate();
+
+      // Sensor.
+      _imuSensor.OnFixedUpdate();
+    }
+  }
 }

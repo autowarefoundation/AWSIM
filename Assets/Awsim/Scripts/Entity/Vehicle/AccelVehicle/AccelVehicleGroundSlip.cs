@@ -20,30 +20,30 @@ using UnityEngine;
 
 namespace Awsim.Entity
 {
-    public class AccelVehicleGroundSlip : MonoBehaviour
+  public class AccelVehicleGroundSlip : MonoBehaviour
+  {
+    [SerializeField] float _forwardSlipMultiplier;
+    [SerializeField] float _sidewaySlipMultiplier;
+
+    void OnTriggerEnter(Collider other)
     {
-        [SerializeField] float _forwardSlipMultiplier;
-        [SerializeField] float _sidewaySlipMultiplier;
+      var vehicle = other.GetComponentInParent<AccelVehicle>();
+      if (vehicle == null)
+        return;
 
-        void OnTriggerEnter(Collider other)
-        {
-            var vehicle = other.GetComponentInParent<AccelVehicle>();
-            if (vehicle == null)
-                return;
-
-            vehicle.ForwardSlipMultiplier = _forwardSlipMultiplier;
-            vehicle.SidewaySlipMultiplier = _sidewaySlipMultiplier;
-        }
-
-        void OnTriggerExit(Collider other)
-        {
-            var vehicle = other.GetComponentInParent<AccelVehicle>();
-            if (vehicle == null)
-                return;
-
-            // TODO: Better to cache the value on OnTriggerEnter and reassign it on OnTriggerExit.
-            vehicle.ForwardSlipMultiplier = 1f;
-            vehicle.SidewaySlipMultiplier = 1f;
-        }
+      vehicle.ForwardSlipMultiplier = _forwardSlipMultiplier;
+      vehicle.SidewaySlipMultiplier = _sidewaySlipMultiplier;
     }
+
+    void OnTriggerExit(Collider other)
+    {
+      var vehicle = other.GetComponentInParent<AccelVehicle>();
+      if (vehicle == null)
+        return;
+
+      // TODO: Better to cache the value on OnTriggerEnter and reassign it on OnTriggerExit.
+      vehicle.ForwardSlipMultiplier = 1f;
+      vehicle.SidewaySlipMultiplier = 1f;
+    }
+  }
 }

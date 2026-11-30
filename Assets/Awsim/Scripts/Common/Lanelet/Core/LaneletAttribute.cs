@@ -18,141 +18,141 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Predefined keys of OSM tags.
+  /// Use these keys for obtaining values from <see cref="LaneletAttribute"/>.
+  /// </summary>
+  public static class LaneletAttributeKey
+  {
+    public const string Area = "area";
+    public const string Type = "type";
+    public const string Subtype = "subtype";
+    public const string Location = "location";
+    public const string SpeedLimit = "speed_limit";
+    public const string Height = "height";
+    public const string TurnDirection = "turn_direction";
+  }
+
+  /// <summary>
+  /// Predefined values of OSM tags.
+  /// Use these values for distinguishing values obtained from <see cref="LaneletAttribute"/>.
+  /// </summary>
+  public static class LaneletAttributeValue
+  {
+    // Types and SubTypes
+    public const string Lanelet = "lanelet";
+    public const string RegulatoryElement = "regulatory_element";
+    public const string StopLine = "stop_line";
+    public const string TrafficLight = "traffic_light";
+    public const string RightOfWay = "right_of_way";
+    public const string TrafficSign = "traffic_sign";
+
+    // Locations
+    public const string Urban = "urban";
+    public const string Road = "road";
+
+    // Turn directions
+    public const string Left = "left";
+    public const string Right = "right";
+    public const string Straight = "straight";
+  }
+
+  /// <summary>
+  /// A set of tags of a lanelet primitive.
+  /// </summary>
+  [Serializable]
+  public class LaneletAttribute
+  {
+    [SerializeField]
+    private Tag[] _data;
+
     /// <summary>
-    /// Predefined keys of OSM tags.
-    /// Use these keys for obtaining values from <see cref="LaneletAttribute"/>.
+    /// Get a tag value searched by <paramref name="key"/>.
     /// </summary>
-    public static class LaneletAttributeKey
+    /// <param name="key"></param>
+    /// <returns>Tag value</returns>
+    public string this[string key]
     {
-        public const string Area = "area";
-        public const string Type = "type";
-        public const string Subtype = "subtype";
-        public const string Location = "location";
-        public const string SpeedLimit = "speed_limit";
-        public const string Height = "height";
-        public const string TurnDirection = "turn_direction";
+      get
+      {
+        for (int i = 0; i < _data.Length; ++i)
+        {
+          if (_data[i].Key == key)
+          {
+            return _data[i].Value;
+          }
+        }
+        throw new KeyNotFoundException();
+      }
     }
 
     /// <summary>
-    /// Predefined values of OSM tags.
-    /// Use these values for distinguishing values obtained from <see cref="LaneletAttribute"/>.
+    /// Instantiate <see cref="LaneletAttribute"/>.
     /// </summary>
-    public static class LaneletAttributeValue
+    /// <param name="tags"></param>
+    public LaneletAttribute(Tag[] tags)
     {
-        // Types and SubTypes
-        public const string Lanelet = "lanelet";
-        public const string RegulatoryElement = "regulatory_element";
-        public const string StopLine = "stop_line";
-        public const string TrafficLight = "traffic_light";
-        public const string RightOfWay = "right_of_way";
-        public const string TrafficSign = "traffic_sign";
-
-        // Locations
-        public const string Urban = "urban";
-        public const string Road = "road";
-
-        // Turn directions
-        public const string Left = "left";
-        public const string Right = "right";
-        public const string Straight = "straight";
+      this._data = tags;
     }
 
     /// <summary>
-    /// A set of tags of a lanelet primitive.
+    /// Search tags and set <paramref name="value"/> to a found value.
     /// </summary>
-    [Serializable]
-    public class LaneletAttribute
+    /// <param name="key"></param>
+    /// <param name="value"></param>
+    /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
+    public bool TryGetValue(string key, out bool value) =>
+        TryGetValue(key, t => t == "true", out value);
+
+    /// <summary>
+    /// Search tags and set <paramref name="value"/> to a found value.
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="value"></param>
+    /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
+    public bool TryGetValue(string key, out float value) =>
+        TryGetValue(key, float.Parse, out value);
+
+    /// <summary>
+    /// Search tags and set <paramref name="value"/> to a found value.
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="value"></param>
+    /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
+    public bool TryGetValue(string key, out string value) =>
+        TryGetValue(key, x => x, out value);
+
+    public bool TryGetLocalPosition(out Vector3 position)
     {
-        [SerializeField]
-        private Tag[] _data;
-
-        /// <summary>
-        /// Get a tag value searched by <paramref name="key"/>.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <returns>Tag value</returns>
-        public string this[string key]
+      try
+      {
+        position = new Vector3
         {
-            get
-            {
-                for (int i = 0; i < _data.Length; ++i)
-                {
-                    if (_data[i].Key == key)
-                    {
-                        return _data[i].Value;
-                    }
-                }
-                throw new KeyNotFoundException();
-            }
-        }
-
-        /// <summary>
-        /// Instantiate <see cref="LaneletAttribute"/>.
-        /// </summary>
-        /// <param name="tags"></param>
-        public LaneletAttribute(Tag[] tags)
-        {
-            this._data = tags;
-        }
-
-        /// <summary>
-        /// Search tags and set <paramref name="value"/> to a found value.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="value"></param>
-        /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
-        public bool TryGetValue(string key, out bool value) =>
-            TryGetValue(key, t => t == "true", out value);
-
-        /// <summary>
-        /// Search tags and set <paramref name="value"/> to a found value.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="value"></param>
-        /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
-        public bool TryGetValue(string key, out float value) =>
-            TryGetValue(key, float.Parse, out value);
-
-        /// <summary>
-        /// Search tags and set <paramref name="value"/> to a found value.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="value"></param>
-        /// <returns>True if a tag with <paramref name="key"/> is found. False if no tags with with <paramref name="key"/> are found.</returns>
-        public bool TryGetValue(string key, out string value) =>
-            TryGetValue(key, x => x, out value);
-
-        public bool TryGetLocalPosition(out Vector3 position)
-        {
-            try
-            {
-                position = new Vector3
-                {
-                    x = float.Parse(this["local_x"]),
-                    y = float.Parse(this["local_y"]),
-                    z = float.Parse(this["ele"])
-                };
-                return true;
-            }
-            catch
-            {
-                position = new Vector3();
-                return false;
-            }
-        }
-
-        private bool TryGetValue<T>(string key, Func<string, T> func, out T value)
-        {
-            try
-            {
-                value = func(this[key]);
-                return true;
-            }
-            catch
-            {
-                value = default;
-                return false;
-            }
-        }
+          x = float.Parse(this["local_x"]),
+          y = float.Parse(this["local_y"]),
+          z = float.Parse(this["ele"])
+        };
+        return true;
+      }
+      catch
+      {
+        position = new Vector3();
+        return false;
+      }
     }
+
+    private bool TryGetValue<T>(string key, Func<string, T> func, out T value)
+    {
+      try
+      {
+        value = func(this[key]);
+        return true;
+      }
+      catch
+      {
+        value = default;
+        return false;
+      }
+    }
+  }
 }

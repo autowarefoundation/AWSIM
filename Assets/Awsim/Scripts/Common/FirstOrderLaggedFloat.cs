@@ -16,73 +16,73 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// First order lagged float.
+  /// Used in cases where first order lag is applied, such as vehicle steering.
+  /// </summary>
+  /// NOTE: Might as well add "Gain".
+  public class FirstOrderLaggedFloat
+  {
+    float _timeConstant = 0;
+    float _desiredValue = 0;
+    float _currentValue = 0;
+    float _lastTime = 0;
+
     /// <summary>
-    /// First order lagged float.
-    /// Used in cases where first order lag is applied, such as vehicle steering.
+    /// First order lagged value.
     /// </summary>
-    /// NOTE: Might as well add "Gain".
-    public class FirstOrderLaggedFloat
+    public float Value
     {
-        float _timeConstant = 0;
-        float _desiredValue = 0;
-        float _currentValue = 0;
-        float _lastTime = 0;
-
-        /// <summary>
-        /// First order lagged value.
-        /// </summary>
-        public float Value
-        {
-            get
-            {
-                Update();
-                return _currentValue;
-            }
-        }
-
-        /// <summary>
-        /// No first order lagged desired value.
-        /// </summary>
-        public float DesiredValue
-        {
-            set
-            {
-                _desiredValue = value;
-            }
-            get
-            {
-                return _desiredValue;
-            }
-        }
-
-        /// <summary>
-        /// Construct FirstOrderLaggedFloat.
-        /// </summary>
-        /// <param name="timeConstant">time constant value.</param>
-        /// <param name="initialValue">initial value. <see cref="Value"/> and <see cref="DesiredValue"/> is initialized.</param>
-        public FirstOrderLaggedFloat(float timeConstant, float initialValue)
-        {
-            _timeConstant = timeConstant;
-
-            _desiredValue = initialValue;
-            _currentValue = initialValue;
-
-            _lastTime = Time.time;
-        }
-
-        void Update()
-        {
-            float dt = Time.time - _lastTime;
-
-            if (dt == 0)
-                return;
-
-            if (_timeConstant == 0f)
-                _currentValue = _desiredValue;
-            else
-                _currentValue += (dt / _timeConstant) * (_desiredValue - _currentValue);
-
-            _lastTime = Time.time;
-        }
+      get
+      {
+        Update();
+        return _currentValue;
+      }
     }
+
+    /// <summary>
+    /// No first order lagged desired value.
+    /// </summary>
+    public float DesiredValue
+    {
+      set
+      {
+        _desiredValue = value;
+      }
+      get
+      {
+        return _desiredValue;
+      }
+    }
+
+    /// <summary>
+    /// Construct FirstOrderLaggedFloat.
+    /// </summary>
+    /// <param name="timeConstant">time constant value.</param>
+    /// <param name="initialValue">initial value. <see cref="Value"/> and <see cref="DesiredValue"/> is initialized.</param>
+    public FirstOrderLaggedFloat(float timeConstant, float initialValue)
+    {
+      _timeConstant = timeConstant;
+
+      _desiredValue = initialValue;
+      _currentValue = initialValue;
+
+      _lastTime = Time.time;
+    }
+
+    void Update()
+    {
+      float dt = Time.time - _lastTime;
+
+      if (dt == 0)
+        return;
+
+      if (_timeConstant == 0f)
+        _currentValue = _desiredValue;
+      else
+        _currentValue += (dt / _timeConstant) * (_desiredValue - _currentValue);
+
+      _lastTime = Time.time;
+    }
+  }
 }

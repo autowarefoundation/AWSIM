@@ -16,29 +16,29 @@ using UnityEngine;
 
 namespace Awsim.Entity
 {
-    public class AccelVehicleSimpleInputter : MonoBehaviour
+  public class AccelVehicleSimpleInputter : MonoBehaviour
+  {
+    [SerializeField] Component _inputComponent;
+    [SerializeField] AccelVehicle _vehicle;
+    IAccelVehicleInput _vehicleInput;
+
+    public void Initialize()
     {
-        [SerializeField] Component _inputComponent;
-        [SerializeField] AccelVehicle _vehicle;
-        IAccelVehicleInput _vehicleInput;
-
-        public void Initialize()
-        {
-            _vehicleInput = _inputComponent as IAccelVehicleInput;
-        }
-
-        public void OnUpdate()
-        {
-            _vehicleInput.UpdateInputs();
-        }
-
-        public void OnFixedUpdate()
-        {
-            _vehicle.AccelerationInput = _vehicleInput.AccelerationInput;
-            _vehicle.SteerTireAngleInput = _vehicleInput.SteerAngleInput;
-            _vehicle.GearInput = _vehicleInput.GearInput;
-            _vehicle.TurnIndicatorsInput = _vehicleInput.TurnIndicatorsInput;
-            _vehicle.HazardLightsInput = _vehicleInput.HazardLightsInput;
-        }
+      _vehicleInput = _inputComponent as IAccelVehicleInput;
     }
+
+    public void OnUpdate()
+    {
+      _vehicleInput.UpdateInputs();
+    }
+
+    public void OnFixedUpdate()
+    {
+      _vehicle.AccelerationInput = _vehicleInput.AccelerationInput;
+      _vehicle.SteerTireAngleInput = _vehicleInput.SteerAngleInput;
+      _vehicle.GearInput = _vehicleInput.GearInput;
+      _vehicle.TurnIndicatorsInput = _vehicleInput.TurnIndicatorsInput;
+      _vehicle.HazardLightsInput = _vehicleInput.HazardLightsInput;
+    }
+  }
 }

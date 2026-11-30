@@ -18,50 +18,50 @@ using Awsim.Common;
 
 namespace Awsim.Entity
 {
-    /// <summary>
-    /// ros2 service communication about ControlModeCommand and switches the ControlMode of the Vehicle.
-    /// i.e. "ros2 service call input/control_mode_request autoware_vehicle_msgs/srv/ControlModeCommand "mode: 1"
-    /// </summary>
-    public class AccelVehicleControlModeSrvServer : MonoBehaviour
+  /// <summary>
+  /// ros2 service communication about ControlModeCommand and switches the ControlMode of the Vehicle.
+  /// i.e. "ros2 service call input/control_mode_request autoware_vehicle_msgs/srv/ControlModeCommand "mode: 1"
+  /// </summary>
+  public class AccelVehicleControlModeSrvServer : MonoBehaviour
+  {
+    [SerializeField] string serviceName = "input/control_mode_request";
+
+    IService<autoware_vehicle_msgs.srv.ControlModeCommand_Request, autoware_vehicle_msgs.srv.ControlModeCommand_Response> service;
+
+    [SerializeField] AccelVehicleControlModeBasedInputter _controlModeBasedInputter;
+
+    public autoware_vehicle_msgs.srv.ControlModeCommand_Response ChangeControlMode(autoware_vehicle_msgs.srv.ControlModeCommand_Request request)
     {
-        [SerializeField] string serviceName = "input/control_mode_request";
+      autoware_vehicle_msgs.srv.ControlModeCommand_Response response = new autoware_vehicle_msgs.srv.ControlModeCommand_Response();
+      if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS)
+      {
+        _controlModeBasedInputter.ControlMode = ControlMode.Autonomous;
+      }
+      // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS_STEER_ONLY)
+      // {
 
-        IService<autoware_vehicle_msgs.srv.ControlModeCommand_Request, autoware_vehicle_msgs.srv.ControlModeCommand_Response> service;
+      // }
+      // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS_VELOCITY_ONLY)
+      // {
 
-        [SerializeField] AccelVehicleControlModeBasedInputter _controlModeBasedInputter;
+      // }
+      else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.MANUAL)
+      {
+        _controlModeBasedInputter.ControlMode = ControlMode.Manual;
+      }
+      // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.NO_COMMAND)
+      // {
 
-        public autoware_vehicle_msgs.srv.ControlModeCommand_Response ChangeControlMode(autoware_vehicle_msgs.srv.ControlModeCommand_Request request)
-        {
-            autoware_vehicle_msgs.srv.ControlModeCommand_Response response = new autoware_vehicle_msgs.srv.ControlModeCommand_Response();
-            if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS)
-            {
-                _controlModeBasedInputter.ControlMode = ControlMode.Autonomous;
-            }
-            // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS_STEER_ONLY)
-            // {
+      // }
 
-            // }
-            // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.AUTONOMOUS_VELOCITY_ONLY)
-            // {
-
-            // }
-            else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.MANUAL)
-            {
-                _controlModeBasedInputter.ControlMode = ControlMode.Manual;
-            }
-            // else if (request.Mode == autoware_vehicle_msgs.srv.ControlModeCommand_Request.NO_COMMAND)
-            // {
-
-            // }
-
-            response.Success = true;
-            return response;
-        }
-
-        public void Initialize()
-        {
-            service = AwsimRos2Node.CreateService<autoware_vehicle_msgs.srv.ControlModeCommand_Request, autoware_vehicle_msgs.srv.ControlModeCommand_Response>
-            (serviceName, ChangeControlMode);
-        }
+      response.Success = true;
+      return response;
     }
+
+    public void Initialize()
+    {
+      service = AwsimRos2Node.CreateService<autoware_vehicle_msgs.srv.ControlModeCommand_Request, autoware_vehicle_msgs.srv.ControlModeCommand_Response>
+      (serviceName, ChangeControlMode);
+    }
+  }
 }

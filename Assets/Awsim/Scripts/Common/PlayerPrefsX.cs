@@ -14,35 +14,35 @@
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// PlayerPrefs for other types.
+  /// </summary>
+  public static class PlayerPrefsX
+  {
     /// <summary>
-    /// PlayerPrefs for other types.
+    /// Sets a single boolean value for the preference identified by the given key.
+    /// You can use PlayerPrefsUtility.Get boolean to retrieve this value.
     /// </summary>
-    public static class PlayerPrefsX
+    /// <param name="key"></param>
+    /// <param name="value"></param>
+    public static void SetBool(string key, bool value)
     {
-        /// <summary>
-        /// Sets a single boolean value for the preference identified by the given key.
-        /// You can use PlayerPrefsUtility.Get boolean to retrieve this value.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="value"></param>
-        public static void SetBool(string key, bool value)
-        {
-            var intValue = value ? 1 : 0;
-            UnityEngine.PlayerPrefs.SetInt(key, intValue);
-        }
-
-        /// <summary>
-        /// Returns the value corresponding to key in the preference file if it exists.
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="defaultValue"></param>
-        /// <returns></returns>
-        public static bool GetBool(string key, bool defaultValue)
-        {
-            var defaultIntValue = defaultValue ? 1 : 0;
-            var resultIntValue = UnityEngine.PlayerPrefs.GetInt(key, defaultIntValue);
-            return resultIntValue == 1 ? true : false;
-        }
-
+      var intValue = value ? 1 : 0;
+      UnityEngine.PlayerPrefs.SetInt(key, intValue);
     }
+
+    /// <summary>
+    /// Returns the value corresponding to key in the preference file if it exists.
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="defaultValue"></param>
+    /// <returns></returns>
+    public static bool GetBool(string key, bool defaultValue)
+    {
+      var defaultIntValue = defaultValue ? 1 : 0;
+      var resultIntValue = UnityEngine.PlayerPrefs.GetInt(key, defaultIntValue);
+      return resultIntValue == 1 ? true : false;
+    }
+
+  }
 }

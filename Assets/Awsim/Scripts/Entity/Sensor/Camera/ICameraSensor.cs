@@ -16,12 +16,12 @@ using System;
 
 namespace Awsim.Entity
 {
-    public interface ICameraSensor
-    {
-        public Action<CameraSensor.IReadOnlyOutputData> OnOutput { get; set; }
+  public interface ICameraSensor
+  {
+    public Action<CameraSensor.IReadOnlyOutputData> OnOutput { get; set; }
 
-        public void Initialize();
-        public void DoRender();
+    public void Initialize();
+    public void DoRender();
 
-    }
+  }
 }

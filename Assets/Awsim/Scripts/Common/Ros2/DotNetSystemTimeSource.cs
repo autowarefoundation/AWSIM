@@ -17,47 +17,47 @@ using ROS2;
 
 namespace Awsim.Common
 {
-    /// <summary>
-    /// A thread-safe timesource class that provides the dot net system utc time since epoch.
-    /// This timesource takes into account the value of the simulation timescale.
-    /// </summary>
-    public class DotNetSystemTimeSource : ITimeSource
+  /// <summary>
+  /// A thread-safe timesource class that provides the dot net system utc time since epoch.
+  /// This timesource takes into account the value of the simulation timescale.
+  /// </summary>
+  public class DotNetSystemTimeSource : ITimeSource
+  {
+    DateTime _prevDateTime;
+    double _time;
+    bool _hasStarted = false;
+
+    readonly object _lockObject = new object();
+
+    public DotNetSystemTimeSource()
     {
-        DateTime _prevDateTime;
-        double _time;
-        bool _hasStarted = false;
-
-        readonly object _lockObject = new object();
-
-        public DotNetSystemTimeSource()
-        {
-            _hasStarted = false;
-        }
-
-        public void GetTime(out int seconds, out uint nanoseconds)
-        {
-            lock (_lockObject)
-            {
-                DateTime currDateTime = DateTime.UtcNow;
-
-                if (!_hasStarted)
-                {
-                    _hasStarted = true;
-
-                    // get the time in millisecond since epoch
-                    long timeOffset = ((DateTimeOffset)currDateTime).ToUnixTimeMilliseconds();
-                    _time = (double)timeOffset * 0.001;
-
-                    _prevDateTime = currDateTime;
-                }
-
-                TimeSpan timeSpan = currDateTime - _prevDateTime;
-                _prevDateTime = currDateTime;
-
-                _time += timeSpan.TotalMilliseconds * 0.001 * ThreadSafeTime.TimeScale;
-                TimeUtility.TimeFromTotalSeconds(_time, out seconds, out nanoseconds);
-            }
-        }
+      _hasStarted = false;
     }
+
+    public void GetTime(out int seconds, out uint nanoseconds)
+    {
+      lock (_lockObject)
+      {
+        DateTime currDateTime = DateTime.UtcNow;
+
+        if (!_hasStarted)
+        {
+          _hasStarted = true;
+
+          // get the time in millisecond since epoch
+          long timeOffset = ((DateTimeOffset)currDateTime).ToUnixTimeMilliseconds();
+          _time = (double)timeOffset * 0.001;
+
+          _prevDateTime = currDateTime;
+        }
+
+        TimeSpan timeSpan = currDateTime - _prevDateTime;
+        _prevDateTime = currDateTime;
+
+        _time += timeSpan.TotalMilliseconds * 0.001 * ThreadSafeTime.TimeScale;
+        TimeUtility.TimeFromTotalSeconds(_time, out seconds, out nanoseconds);
+      }
+    }
+  }
 
 }

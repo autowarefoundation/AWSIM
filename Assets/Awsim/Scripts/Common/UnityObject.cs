@@ -16,36 +16,36 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
+  /// <summary>
+  /// Utility for unity obejct.
+  /// </summary>
+  public static class UnityObject
+  {
     /// <summary>
-    /// Utility for unity obejct.
+    /// Destroy unity object with leaked managed shell.
     /// </summary>
-    public static class UnityObject
+    /// <see cref="https://unity.com/blog/engine-platform/custom-operator-should-we-keep-it"/>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="obj"></param>
+    /// <param name="t"></param>
+    public static void DestroySafe<T>(ref T obj, float t = 0) where T : Object
     {
-        /// <summary>
-        /// Destroy unity object with leaked managed shell.
-        /// </summary>
-        /// <see cref="https://unity.com/blog/engine-platform/custom-operator-should-we-keep-it"/>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="obj"></param>
-        /// <param name="t"></param>
-        public static void DestroySafe<T>(ref T obj, float t = 0) where T : Object
-        {
-            if (obj != null)
-            {
-                Object.Destroy(obj, t);
-                obj = null;
-            }
-        }
-
-        /// <summary>
-        /// Destroy unity object with leaked managed shell.
-        /// </summary>
-        /// <see cref="https://unity.com/blog/engine-platform/custom-operator-should-we-keep-it"/>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="obj"></param>
-        public static void DestroySafe<T>(ref T obj) where T : Object
-        {
-            DestroySafe(ref obj, 0f);
-        }
+      if (obj != null)
+      {
+        Object.Destroy(obj, t);
+        obj = null;
+      }
     }
+
+    /// <summary>
+    /// Destroy unity object with leaked managed shell.
+    /// </summary>
+    /// <see cref="https://unity.com/blog/engine-platform/custom-operator-should-we-keep-it"/>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="obj"></param>
+    public static void DestroySafe<T>(ref T obj) where T : Object
+    {
+      DestroySafe(ref obj, 0f);
+    }
+  }
 }

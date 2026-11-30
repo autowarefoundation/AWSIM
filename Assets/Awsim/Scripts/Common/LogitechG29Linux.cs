@@ -16,15 +16,15 @@ using System.Runtime.InteropServices;
 
 namespace Awsim.Common
 {
-    public static class LogitechG29Linux
-    {
-        [DllImport("libG29Linux")]
-        public static extern bool InitDevice(string deviceName);
+  public static class LogitechG29Linux
+  {
+    [DllImport("libG29Linux")]
+    public static extern bool InitDevice(string deviceName);
 
-        [DllImport("libG29Linux")]
-        public static extern void UploadEffect(double toruqe, double attack_length);
+    [DllImport("libG29Linux")]
+    public static extern void UploadEffect(double toruqe, double attack_length);
 
-        [DllImport("libG29Linux")]
-        public static extern double GetPos();
-    }
+    [DllImport("libG29Linux")]
+    public static extern double GetPos();
+  }
 }

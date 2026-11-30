@@ -19,25 +19,25 @@ using UnityEngine;
 
 namespace Awsim.Common
 {
-    public class LaneletGameObject : MonoBehaviour
+  public class LaneletGameObject : MonoBehaviour
+  {
+    [SerializeField, Tooltip("Waypoints in this lane.")]
+    Vector3[] _waypoints;
+
+    public Vector3[] Waypoints => _waypoints;
+
+    /// <summary>
+    /// Create <see cref="LaneletGameObject"/> instance in the scene.
+    /// </summary>
+    /// <param name="wayPoints"></param>
+    /// <returns><see cref="LaneletGameObject"/> instance.</returns>
+    public static LaneletGameObject Create(Vector3[] wayPoints)
     {
-        [SerializeField, Tooltip("Waypoints in this lane.")]
-        Vector3[] _waypoints;
-
-        public Vector3[] Waypoints => _waypoints;
-
-        /// <summary>
-        /// Create <see cref="LaneletGameObject"/> instance in the scene.
-        /// </summary>
-        /// <param name="wayPoints"></param>
-        /// <returns><see cref="LaneletGameObject"/> instance.</returns>
-        public static LaneletGameObject Create(Vector3[] wayPoints)
-        {
-            var gameObject = new GameObject("LaneletBound", typeof(LaneletGameObject));
-            gameObject.transform.position = wayPoints[0];
-            var laneletBound = gameObject.GetComponent<LaneletGameObject>();
-            laneletBound._waypoints = wayPoints;
-            return laneletBound;
-        }
+      var gameObject = new GameObject("LaneletBound", typeof(LaneletGameObject));
+      gameObject.transform.position = wayPoints[0];
+      var laneletBound = gameObject.GetComponent<LaneletGameObject>();
+      laneletBound._waypoints = wayPoints;
+      return laneletBound;
     }
+  }
 }

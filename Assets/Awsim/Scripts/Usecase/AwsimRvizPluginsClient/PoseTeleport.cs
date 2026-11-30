@@ -18,71 +18,71 @@ using Awsim.Common;
 
 namespace Awsim.Usecase.AwsimRvizPlugins
 {
+  /// <summary>
+  /// Feature of teleport EGO (change EGO pose) by AwsimRvizPlugins
+  /// </summary>
+  public class PoseTeleport
+  {
+    // Subscribers.
+    ISubscription<geometry_msgs.msg.PoseWithCovarianceStamped> _positionSubscriber;
+
+    Transform _transform;
+
+    Vector3 _position = Vector3.zero;
+    Quaternion _rotation = new Quaternion();
+    bool _teleportFlag = false;
+
     /// <summary>
-    /// Feature of teleport EGO (change EGO pose) by AwsimRvizPlugins
+    /// Initialize parameter and ROS2 subscriber
     /// </summary>
-    public class PoseTeleport
+    public PoseTeleport(Transform transform, string egoPositionTopic, QualityOfServiceProfile qos)
     {
-        // Subscribers.
-        ISubscription<geometry_msgs.msg.PoseWithCovarianceStamped> _positionSubscriber;
+      _transform = transform;
 
-        Transform _transform;
+      _positionSubscriber
+          = AwsimRos2Node.CreateSubscription<geometry_msgs.msg.PoseWithCovarianceStamped>(
+              egoPositionTopic, msg =>
+              {
+                Vector3 subscribed_pos = new Vector3(
+                          (float)msg.Pose.Pose.Position.X,
+                          (float)msg.Pose.Pose.Position.Y,
+                          (float)msg.Pose.Pose.Position.Z);
 
-        Vector3 _position = Vector3.zero;
-        Quaternion _rotation = new Quaternion();
-        bool _teleportFlag = false;
-
-        /// <summary>
-        /// Initialize parameter and ROS2 subscriber
-        /// </summary>
-        public PoseTeleport(Transform transform, string egoPositionTopic, QualityOfServiceProfile qos)
-        {
-            _transform = transform;
-
-            _positionSubscriber
-                = AwsimRos2Node.CreateSubscription<geometry_msgs.msg.PoseWithCovarianceStamped>(
-                    egoPositionTopic, msg =>
-                    {
-                        Vector3 subscribed_pos = new Vector3(
-                            (float)msg.Pose.Pose.Position.X,
-                            (float)msg.Pose.Pose.Position.Y,
-                            (float)msg.Pose.Pose.Position.Z);
-
-                        _position = Ros2Utility.Ros2ToUnityPosition(subscribed_pos - MgrsPosition.Instance.Mgrs.Position);
-                        _rotation = Ros2Utility.Ros2ToUnityRotation(msg.Pose.Pose.Orientation);
-                        _teleportFlag = true;
-                    }, qos);
-        }
-
-        /// <summary>
-        /// Teleport EGO transform if _teleportFlag is true (i.e., coordinates of teleport destination is subscribed)
-        /// </summary>
-        public void OnFixedUpdate()
-        {
-            if (_teleportFlag && _transform != null)
-            {
-                Vector3 rayOrigin = new Vector3(_position.x, 1000.0f, _position.z);
-                Vector3 rayDirection = Vector3.down;
-
-                if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, Mathf.Infinity))
-                {
-                    _transform.position = new Vector3(_position.x, hit.point.y + 1.33f, _position.z);
-                    _transform.transform.rotation = _rotation;
-                }
-                else
-                {
-                    Debug.LogWarning("No mesh or collider detected on target location. Please ensure that the target location is on a mesh or collider.");
-                }
-            }
-            _teleportFlag = false;
-        }
-
-        /// <summary>
-        /// Destroy (remove) ROS2 subscriber
-        /// </summary>
-        public void OnDestroy()
-        {
-            AwsimRos2Node.RemoveSubscription<geometry_msgs.msg.PoseWithCovarianceStamped>(_positionSubscriber);
-        }
+                _position = Ros2Utility.Ros2ToUnityPosition(subscribed_pos - MgrsPosition.Instance.Mgrs.Position);
+                _rotation = Ros2Utility.Ros2ToUnityRotation(msg.Pose.Pose.Orientation);
+                _teleportFlag = true;
+              }, qos);
     }
+
+    /// <summary>
+    /// Teleport EGO transform if _teleportFlag is true (i.e., coordinates of teleport destination is subscribed)
+    /// </summary>
+    public void OnFixedUpdate()
+    {
+      if (_teleportFlag && _transform != null)
+      {
+        Vector3 rayOrigin = new Vector3(_position.x, 1000.0f, _position.z);
+        Vector3 rayDirection = Vector3.down;
+
+        if (Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hit, Mathf.Infinity))
+        {
+          _transform.position = new Vector3(_position.x, hit.point.y + 1.33f, _position.z);
+          _transform.transform.rotation = _rotation;
+        }
+        else
+        {
+          Debug.LogWarning("No mesh or collider detected on target location. Please ensure that the target location is on a mesh or collider.");
+        }
+      }
+      _teleportFlag = false;
+    }
+
+    /// <summary>
+    /// Destroy (remove) ROS2 subscriber
+    /// </summary>
+    public void OnDestroy()
+    {
+      AwsimRos2Node.RemoveSubscription<geometry_msgs.msg.PoseWithCovarianceStamped>(_positionSubscriber);
+    }
+  }
 }
