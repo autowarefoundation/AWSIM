@@ -25,8 +25,8 @@ AWSIM is the best scene simulator for [Autoware](https://github.com/autowarefoun
     - Sensor models
     - Environment configuration
     - ROS2 communication, etc
-- Support for Ubuntu 22.04
-- ROS2 native communication (humble)
+- Support for Ubuntu 22.04 and 24.04
+- ROS2 native communication (built with Humble, works with Humble, Jazzy and Lyrical over CycloneDDS)
 - [Open sourced](https://github.com/autowarefoundation/AWSIM)
 - Made with [Unity](https://unity.com/)
 
