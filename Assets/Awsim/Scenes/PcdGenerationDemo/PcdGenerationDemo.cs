@@ -47,7 +47,7 @@ namespace Awsim.Scene.PcdGenerationDemo
     {
       Debug.Log("Exiting the scene...");
 #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
+      UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
   }

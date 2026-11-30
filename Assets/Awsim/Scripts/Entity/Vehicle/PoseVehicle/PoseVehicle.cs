@@ -143,10 +143,10 @@ namespace Awsim.Entity
       bool _isOn = false;
 
 #if HDRP
-            const string _emissiveColor = "_EmissiveColor";
-            const string _emissiveExposureWeight = "_EmissiveExposureWeight";
+      const string _emissiveColor = "_EmissiveColor";
+      const string _emissiveExposureWeight = "_EmissiveExposureWeight";
 #elif URP
-            const string _emissiveColor = "_EmissionColor";
+      const string _emissiveColor = "_EmissionColor";
 #endif
 
       public void Initialize()
@@ -158,10 +158,10 @@ namespace Awsim.Entity
         _material.EnableKeyword("_EMISSION");
 
 #if HDRP
-                _defaultEmissiveColor = _material.GetColor(_emissiveColor);
-                _defaultExposureWeight = _material.GetFloat(_emissiveExposureWeight);
+        _defaultEmissiveColor = _material.GetColor(_emissiveColor);
+        _defaultExposureWeight = _material.GetFloat(_emissiveExposureWeight);
 #elif URP
-                _defaultEmissiveColor = _material.GetColor(_emissiveColor);
+        _defaultEmissiveColor = _material.GetColor(_emissiveColor);
 #endif
       }
 
@@ -174,11 +174,11 @@ namespace Awsim.Entity
 
         var targetColor = isLightOn ? _lightingColor * _lightingIntensity : _defaultEmissiveColor;
 #if HDRP
-                _material.SetColor(_emissiveColor, targetColor);
-                var exposureWeight = isLightOn ? _lightingExposureWeight : _defaultExposureWeight;
-                _material.SetFloat(_emissiveExposureWeight, exposureWeight);
+        _material.SetColor(_emissiveColor, targetColor);
+        var exposureWeight = isLightOn ? _lightingExposureWeight : _defaultExposureWeight;
+        _material.SetFloat(_emissiveExposureWeight, exposureWeight);
 #elif URP
-                _material.SetColor(_emissiveColor, targetColor);
+        _material.SetColor(_emissiveColor, targetColor);
 #endif
       }
 

@@ -120,11 +120,11 @@ namespace Awsim.Entity
 
       // const parameters.
 #if HDRP
-            const string _emissiveColor = "_EmissiveColor";
-            const string _emissiveIntensity = "_EmissiveIntensity";
-            const string _emissiveExposureWeight = "_EmissiveExposureWeight";
+      const string _emissiveColor = "_EmissiveColor";
+      const string _emissiveIntensity = "_EmissiveIntensity";
+      const string _emissiveExposureWeight = "_EmissiveExposureWeight";
 #elif URP
-            const string _emissiveColor = "_EmissionColor";
+      const string _emissiveColor = "_EmissionColor";
 #endif
 
       const string _lightOnFlag = "_LightOn";
@@ -155,10 +155,10 @@ namespace Awsim.Entity
         _material = renderer.materials[_materialIndex];
 
 #if HDRP
-                _defaultEmissiveColor = _material.GetColor(_emissiveColor);
-                _defaultEmissiveExposureWeight = _material.GetFloat(_emissiveExposureWeight);
+        _defaultEmissiveColor = _material.GetColor(_emissiveColor);
+        _defaultEmissiveExposureWeight = _material.GetFloat(_emissiveExposureWeight);
 #elif URP
-                _defaultEmissiveColor = _material.GetColor(_emissiveColor);
+        _defaultEmissiveColor = _material.GetColor(_emissiveColor);
 
 #endif
         _initialized = true;
@@ -237,22 +237,22 @@ namespace Awsim.Entity
             : _defaultEmissiveColor;
 
 #if HDRP
-                _material.SetColor(_emissiveColor, colorToSet);
-                var exposureWeight = isLightOn
-                    ? _bulbColorConfigPairs[_color].ExposureWeight
-                    : _defaultEmissiveExposureWeight;
+        _material.SetColor(_emissiveColor, colorToSet);
+        var exposureWeight = isLightOn
+            ? _bulbColorConfigPairs[_color].ExposureWeight
+            : _defaultEmissiveExposureWeight;
 
-                _material.SetFloat(_emissiveExposureWeight, exposureWeight);
+        _material.SetFloat(_emissiveExposureWeight, exposureWeight);
 #elif URP
-                _material.SetColor(_emissiveColor, colorToSet);
-                if (isLightOn)
-                {
-                    _material.EnableKeyword("_EMISSION");
-                }
-                else
-                {
-                    _material.DisableKeyword("_EMISSION");
-                }
+        _material.SetColor(_emissiveColor, colorToSet);
+        if (isLightOn)
+        {
+          _material.EnableKeyword("_EMISSION");
+        }
+        else
+        {
+          _material.DisableKeyword("_EMISSION");
+        }
 #endif
 
         if (_material.HasProperty(_lightOnFlag))
