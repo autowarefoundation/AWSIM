@@ -11,6 +11,7 @@
         "dependencies": {
           "NETStandard.Library": "2.0.3",
           "builtin_interfaces_assembly": "0.0.0.0",
+          "rcl_interfaces_assembly": "0.0.0.0",
           "ros2cs_common": "0.0.0.0"
         },
         "runtime": {
@@ -26,6 +27,14 @@
       "builtin_interfaces_assembly/0.0.0.0": {
         "runtime": {
           "builtin_interfaces_assembly.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "rcl_interfaces_assembly/0.0.0.0": {
+        "runtime": {
+          "rcl_interfaces_assembly.dll": {
             "assemblyVersion": "0.0.0.0",
             "fileVersion": "0.0.0.0"
           }
@@ -62,6 +71,11 @@
       "hashPath": "netstandard.library.2.0.3.nupkg.sha512"
     },
     "builtin_interfaces_assembly/0.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "rcl_interfaces_assembly/0.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

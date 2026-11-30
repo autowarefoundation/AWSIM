@@ -2,9 +2,9 @@
 <ros2cs>
    <ros2>humble</ros2>
    <version>
-      <sha>1edbed143ae6ec806d43350330f67fd2c40a45de</sha>
-      <desc>1.3.0</desc>
-      <date>2023-03-31 20:43:43 +0200</date>
+      <sha>0709073b1a5df22a8cd1682fa82613db593aa5b5</sha>
+      <desc>1.3.0-3-g0709073</desc>
+      <date>2026-11-03 13:03:37 +0100</date>
    </version>
    <standalone>1</standalone>
 </ros2cs>

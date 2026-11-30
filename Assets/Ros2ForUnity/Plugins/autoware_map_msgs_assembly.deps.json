@@ -11,10 +11,12 @@
         "dependencies": {
           "NETStandard.Library": "2.0.3",
           "builtin_interfaces_assembly": "0.0.0.0",
+          "geographic_msgs_assembly": "0.0.0.0",
           "geometry_msgs_assembly": "0.0.0.0",
           "ros2cs_common": "0.0.0.0",
           "sensor_msgs_assembly": "0.0.0.0",
-          "std_msgs_assembly": "0.0.0.0"
+          "std_msgs_assembly": "0.0.0.0",
+          "unique_identifier_msgs_assembly": "0.0.0.0"
         },
         "runtime": {
           "autoware_map_msgs_assembly.dll": {}
@@ -29,6 +31,14 @@
       "builtin_interfaces_assembly/0.0.0.0": {
         "runtime": {
           "builtin_interfaces_assembly.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "geographic_msgs_assembly/0.0.0.0": {
+        "runtime": {
+          "geographic_msgs_assembly.dll": {
             "assemblyVersion": "0.0.0.0",
             "fileVersion": "0.0.0.0"
           }
@@ -65,6 +75,14 @@
             "fileVersion": "0.0.0.0"
           }
         }
+      },
+      "unique_identifier_msgs_assembly/0.0.0.0": {
+        "runtime": {
+          "unique_identifier_msgs_assembly.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
       }
     }
   },
@@ -93,6 +111,11 @@
       "serviceable": false,
       "sha512": ""
     },
+    "geographic_msgs_assembly/0.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
     "geometry_msgs_assembly/0.0.0.0": {
       "type": "reference",
       "serviceable": false,
@@ -109,6 +132,11 @@
       "sha512": ""
     },
     "std_msgs_assembly/0.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "unique_identifier_msgs_assembly/0.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""
