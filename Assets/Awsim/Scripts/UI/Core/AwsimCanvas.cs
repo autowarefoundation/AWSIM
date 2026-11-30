@@ -67,7 +67,7 @@ namespace Awsim.UI
                 OpenScrollView();
             });
 
-            // 
+            //
 
             // Toggle scroll view.
             var isScrollViewShown = LoadScrollViewShown();

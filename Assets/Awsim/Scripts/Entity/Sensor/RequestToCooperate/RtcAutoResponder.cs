@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.Concurrent; 
+using System.Collections.Concurrent;
 using UnityEngine;
 using ROS2;
 
@@ -17,7 +17,7 @@ using Awsim.Common;
 namespace Awsim.Entity
 {
     /// <summary>
-    /// Subscribes to Autoware cooperation status updates and automatically 
+    /// Subscribes to Autoware cooperation status updates and automatically
     /// sends cooperation requests (ACTIVATE commands) via service calls when conditions are met.
     /// </summary>
     public class RtcAutoResponder : MonoBehaviour
@@ -60,7 +60,7 @@ namespace Awsim.Entity
         Rigidbody _egoRigidbody;
         float _currentEgoVelocity;
 
-        ConcurrentQueue<CooperateCommands_Request> _requests 
+        ConcurrentQueue<CooperateCommands_Request> _requests
             = new ConcurrentQueue<CooperateCommands_Request>();
 
         bool _enableRtcAutoResponder = true;
@@ -86,7 +86,7 @@ namespace Awsim.Entity
         public void OnFixedUpdate()
         {
             if (_egoRigidbody != null)
-            {    
+            {
                 _currentEgoVelocity = _egoRigidbody.linearVelocity.magnitude;
             }
 
@@ -109,8 +109,8 @@ namespace Awsim.Entity
 
                 commands.Add(new CooperateCommand
                 {
-                    Uuid    = status.Uuid,
-                    Module  = status.Module,
+                    Uuid = status.Uuid,
+                    Module = status.Module,
                     Command = new Command { Type = Command.ACTIVATE }
                 });
             }

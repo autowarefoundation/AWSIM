@@ -95,7 +95,7 @@ namespace Awsim.Entity
         //
         // Reason:
         // - Directly using latitude/longitude in Unity/ROS often causes floating-point
-        //   precision issues. 
+        //   precision issues.
         // - MGRS/UTM provides meter-based local coordinates, which avoids this precision loss
         //   and ensures consistent initialization near the target area.
         //
@@ -106,16 +106,16 @@ namespace Awsim.Entity
         {
             var unityPosition = _transform.position;
             var rosPosition = Ros2Utility.UnityToRos2Position(unityPosition);
-            var mgrsBase      = MgrsPosition.Instance.Mgrs;
+            var mgrsBase = MgrsPosition.Instance.Mgrs;
             var mgrsPosition = rosPosition + mgrsBase.Position;
 
             _outputData.Mgrs = new Mgrs(mgrsPosition, mgrsBase.GridZone);
 
-            string mgrsString = mgrsBase.GridZone + string.Format("{0:D9}", (int)(mgrsPosition.x * 10000)) + string.Format("{0:D9}", (int)(mgrsPosition.y * 10000)); 
+            string mgrsString = mgrsBase.GridZone + string.Format("{0:D9}", (int)(mgrsPosition.x * 10000)) + string.Format("{0:D9}", (int)(mgrsPosition.y * 10000));
             (int utmZone, bool utmNorthp, double utmX, double utmY, int utmPrec) = GeographicLib.Geocodes.MGRS.Reverse(mgrsString.AsSpan());
             (double latDeg, double lonDeg) = GeographicLib.UTMUPS.Reverse(utmZone, utmNorthp, utmX, utmY);
 
-            double height = mgrsPosition.z; 
+            double height = mgrsPosition.z;
             _outputData.GeoCoordinate = new GeoCoordinate(latDeg, lonDeg, height);
 
             // Calls registered callbacks.

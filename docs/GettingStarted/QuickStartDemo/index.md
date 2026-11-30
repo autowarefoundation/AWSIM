@@ -3,7 +3,7 @@ Below you can find instructions on how to setup the self-driving demo of AWSIM s
 <popup-img src="image_0.png" alt="image_0"></popup-img>
 AWSIM on the left, Autoware on the right.
 
-## Demo contents 
+## Demo contents
 
 |AWSIM demo contents||
 |:--||
@@ -98,11 +98,11 @@ Please follow the official Autoware documentation for configuring localhost:
 
     1. Open terminal and check if nvidia-smi command is available and outputs summary similar to the one presented below.
     ```
-    nvidia-smi 
+    nvidia-smi
     ```
     Check result.
     ```txt { .yaml .no-copy}
-    Fri May  2 18:55:24 2025       
+    Fri May  2 18:55:24 2025  
     +-----------------------------------------------------------------------------------------+
     | NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
     |-----------------------------------------+------------------------+----------------------+
@@ -128,19 +128,19 @@ Please follow the official Autoware documentation for configuring localhost:
     ```
 
 1. Download AWSIM demo.
-    1. Download `AWSIM-Demo.zip`. 
-    
+    1. Download `AWSIM-Demo.zip`.
+
         [Download AWSIM-Demo.zip](https://github.com/autowarefoundation/AWSIM/releases/download/v2.0.1/AWSIM-Demo.zip){ .md-button }
 
     1. Unzip the downloaded file.
     1. Make the `AWSIM-Demo.x86_64` file executable. Rightclick the `AWSIM-Demo.x86_64` file and check the `Execute` checkbox.
     <popup-img src="image_1.png" alt="image_1"></popup-img>
-        
+
         or execute the command below.
     ```
     chmod +x <path to AWSIM folder>/AWSIM-Demo.x86_64
     ```
-    
+
         !!! info
             If `AWSIM-Demo` is hefty, try [AWSIM-Demo-LightWeight](https://github.com/autowarefoundation/AWSIM/releases/download/v2.0.1/AWSIM-Demo-Lightweight.zip), a lightweight version.
 
@@ -188,7 +188,7 @@ It is recommended to launch in the order of `1.AWSIM -> 2.Autoware`. Same proced
 
     1. Download `Shinjuku-Map.zip` and unzip them.  
         [Download Shinjuku-Map.zip](https://github.com/autowarefoundation/AWSIM/releases/download/v2.0.0/Shinjuku-Map.zip){ .md-button }
-        
+
         !!! info
             Autoware-shinjuku-map.zip file contains map files for `pcd` and `osm`.
 
@@ -212,7 +212,7 @@ It is recommended to launch in the order of `1.AWSIM -> 2.Autoware`. Same proced
         <popup-img src="image_4_text.png" alt="image_4_text"></popup-img>
 
     1. Set the navigation goal for the vehicle.
-    
+
         <popup-img src="image_5_text.png" alt="image_5_text"></popup-img>
 
     1. Check generate path and press "Auto" button.
@@ -233,6 +233,3 @@ It is recommended to launch in the order of `1.AWSIM -> 2.Autoware`. Same proced
         Learn more about demo simulation.
 
         [Demo details](../DemoDetails/index.md){ .md-button }
-
-
-

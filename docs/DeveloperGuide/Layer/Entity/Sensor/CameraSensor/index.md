@@ -92,7 +92,7 @@ _cameraSensor.OnOutput += Publish;
 
 ### Default publish topics
 
-`CameraRos2Publisher` is configured by default with the following two topics publish. 
+`CameraRos2Publisher` is configured by default with the following two topics publish.
 
 | Topic                                       | Message type                                                                                                                                                     | `frame_id`                              | `Hz`  | `QoS`                                                               |
 |--:------------------------------------------|--:---------------------------------------------------------------------------------------------------------------------------------------------------------------|--:--------------------------------------|--:-:--|--:------------------------------------------------------------------|

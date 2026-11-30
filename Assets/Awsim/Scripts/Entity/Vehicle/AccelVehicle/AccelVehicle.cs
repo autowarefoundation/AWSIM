@@ -293,7 +293,7 @@ namespace Awsim.Entity
         public Vector3 LocalAngularAcceleration => _transform.InverseTransformDirection(AngularAcceleration);
 
         /// <summary>
-        /// Angular acceleration (ras/s^2). 
+        /// Angular acceleration (ras/s^2).
         /// </summary>
         public Vector3 AngularAcceleration { get; private set; } = Vector3.zero;
 

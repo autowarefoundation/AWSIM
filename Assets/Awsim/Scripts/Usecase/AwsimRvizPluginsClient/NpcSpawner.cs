@@ -53,7 +53,7 @@ namespace Awsim.Usecase.AwsimRvizPlugins
         [SerializeField] List<NpcPedestrianDictionaryContent> _npcPedestrianPrefabs;
         [SerializeField] string _npcPositionTopic = "/awsim/awsim_rviz_plugins/npc_spawner/pose_with_covariance";
         [SerializeField] string _npcNameTopic = "/awsim/awsim_rviz_plugins/npc_spawner/npc_name";
-        [SerializeField] string _npcVelocityTopic= "/awsim/awsim_rviz_plugins/npc_spawner/npc_velocity";
+        [SerializeField] string _npcVelocityTopic = "/awsim/awsim_rviz_plugins/npc_spawner/npc_velocity";
         [SerializeField] string _npcNameListTopic = "/awsim/awsim_rviz_plugins/npc_spawner/npc_name_list";
 
         public List<NpcVehicleDictionaryContent> NpcVehiclePrefabs { get => _npcVehiclePrefabs; private set => _npcVehiclePrefabs = value; }

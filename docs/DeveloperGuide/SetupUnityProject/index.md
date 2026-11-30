@@ -30,11 +30,11 @@ Ubuntu OS is required.
 
     1. Open terminal and check if nvidia-smi command is available and outputs summary similar to the one presented below.
     ```
-    nvidia-smi 
+    nvidia-smi
     ```
     Check result.
     ```txt { .yaml .no-copy}
-    Fri May  2 18:55:24 2025       
+    Fri May  2 18:55:24 2025  
     +-----------------------------------------------------------------------------------------+
     | NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
     |-----------------------------------------+------------------------+----------------------+
@@ -73,7 +73,7 @@ AWSIM comes with a *standalone* flavor of [`Ros2ForUnity`](../../Components/ROS2
 - It is common to have ROS 2 sourced automatically with `~/.bashrc` or `~/.profile`. Make sure it is not obscuring your working environment:
     - Running Unity Hub from the Ubuntu GUI menu takes the environment configuration from `~/.profile`.
     - Running Unity Hub from the terminal uses the current terminal configuration from `~/.profile` and `~/bashrc`.
-    - Running Unity Editor from the UnityHub inherits the environment setup from the Unity Hub. 
+    - Running Unity Editor from the UnityHub inherits the environment setup from the Unity Hub.
 
 ## 2. Unity installation
 
@@ -129,7 +129,7 @@ AWSIM comes with a *standalone* flavor of [`Ros2ForUnity`](../../Components/ROS2
         `$ wget http://security.ubuntu.com/ubuntu/pool/main/o/openssl1.0/libssl1.0.0_1.0.2n-1ubuntu5.13_amd64.deb`
         2. install  
         `sudo dpkg -i libssl1.0.0_1.0.2n-1ubuntu5.13_amd64.deb`
-        
+
 ## 4. Import external packages
 
 !!! warning "Shinjuku 3D models — non-commercial use only"
@@ -141,7 +141,7 @@ AWSIM comes with a *standalone* flavor of [`Ros2ForUnity`](../../Components/ROS2
 
 1. In Unity Editor, from the menu bar at the top, select `Assets -> Import Package -> Custom Package...` and navigate the `Shinjuku.unitypackage` file.
 1. `Shinjuku.unitypackage` package has been successfully imported under `Assets\AWSIM\Externals` directory.
-    
+
     !!! info
 
         The `Externals` directory is added to the `.gitignore` because the map has a large file size and should not be directly uploaded to the repository.

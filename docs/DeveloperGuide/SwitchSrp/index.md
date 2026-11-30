@@ -77,7 +77,7 @@ In this project, both HDRP and URP scenes are preconfigured separately.
 
     1. Open the AutowareSimulationURPDemo scene.
     <popup-img src="image_4.png" alt="Graphics Settings"></popup-img>
-    
+
     1. Add Scripting Define Symbols  
     After switching the render pipeline, you need to switch the scripting define symbol from HDRP to URP to enable URP-specific conditional compilation.  
         - In the Unity Editor, go to Edit -> Project Settings -> Player
@@ -88,7 +88,7 @@ In this project, both HDRP and URP scenes are preconfigured separately.
 
         - Remove HDRP and add URP
         <popup-img src="image_8.png" alt="Graphics Settings"></popup-img>
-    
+
     1. Restart the Unity Editor after switching the render pipeline.
         - Especially when switching from URP to HDRP, the following error may occur:
         ```
@@ -102,4 +102,3 @@ In this project, both HDRP and URP scenes are preconfigured separately.
 
     1. Check the lighting configuration:
     <popup-img src="image_5.png" alt="Graphics Settings"></popup-img>
-    

@@ -449,7 +449,7 @@ namespace Awsim.Usecase.ScenarioSimulatorConnection
                         status.Name = reqStatus.Name;
                         status.Pose = reqStatus.Pose;
                         status.ActionStatus = reqStatus.ActionStatus;
-                        
+
                     }
                     else if (instance.TryGetComponent(out Pedestrian pedestrian))
                     {
@@ -457,14 +457,14 @@ namespace Awsim.Usecase.ScenarioSimulatorConnection
                         status.Name = reqStatus.Name;
                         status.Pose = reqStatus.Pose;
                         status.ActionStatus = reqStatus.ActionStatus;
-                        
+
                     }
                     else if (instance.TryGetComponent(out AccelVehicle ego_vehicle))
                     {
                         status.Name = reqStatus.Name;
                         status.Pose = GetRosPose(instance.transform);
                         status.ActionStatus = GetEgoActionStatus(ego_vehicle, reqStatus.ActionStatus);
-                        
+
                     }
                     else
                     {
@@ -473,7 +473,7 @@ namespace Awsim.Usecase.ScenarioSimulatorConnection
                         status.Name = reqStatus.Name;
                         status.Pose = reqStatus.Pose;
                         status.ActionStatus = reqStatus.ActionStatus;
-                        
+
                     }
                     lock (_lockObject)
                     {
@@ -569,7 +569,7 @@ namespace Awsim.Usecase.ScenarioSimulatorConnection
         {
             var asset_key = request.AssetKey;
             var pose = request.Pose;
-            
+
             mainContext.Send(_ =>
             {
                 lock (_lockOnEntityDic)

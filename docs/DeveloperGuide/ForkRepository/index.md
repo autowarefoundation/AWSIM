@@ -1,6 +1,6 @@
 The following are the recommended operational practices when AWSIM is forked or copied for custom use.
 
-!!! info 
+!!! info
     The architecture can be freely designed. However, if you are in doubt, this document may be helpful.
 
 ## Recommended rules
@@ -12,30 +12,30 @@ The following are the recommended operational practices when AWSIM is forked or 
     Awsim       //  root directory.
      │
      │
-     ├─Assets                     
-     │  │                         
+     ├─Assets  
+     │  │  
      │  │
      │  ├─Awsim                // Default AWSIM assets.
-     │  │  │                   // Assets contained in this directory 
+     │  │  │                   // Assets contained in this directory
      │  │  │                   // avoid change.
      │  │  │
      │  │  │
      │  │  ├─Prefabs
      │  │  ├─Models
      │  │  ├─etc.
-     │  │  ┊︎      
-     │  │                        
+     │  │  ┊︎  
+     │  │  
      │  ├─<Custom dir>         // Additional AWSIM assets.
-     │  │  │                   // Include additional assets in 
+     │  │  │                   // Include additional assets in
      │  │  │                   // any custom directory you create.
      │  │  │
-     │  │  │               
+     │  │  │  
      │  │  ├─Prefabs
      │  │  ├─Models
      │  │  ├─etc.
      │  │  ┊︎
      │  │
-     │  │ 
+     │  │
      ┊︎  ┊︎  
     ```
 

@@ -82,7 +82,7 @@ namespace Awsim.Common
         }
 
         /// <summary>
-        /// Returns a quaternion that represents a neutral operation (no rotation). 
+        /// Returns a quaternion that represents a neutral operation (no rotation).
         /// </summary>
         public static QuaternionD Identity
         {

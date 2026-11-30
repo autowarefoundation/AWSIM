@@ -17,7 +17,7 @@ theme:
     scheme: slate
   icon:
     repo: fontawesome/brands/github
-    
+
   logo:
   custom_dir: docs/Home/overrides
 
@@ -42,7 +42,7 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.tilde
-  - pymdownx.highlight :  
+  - pymdownx.highlight :
       anchor_linenums: true
   - pymdownx.superfences:
       custom_fences:
@@ -77,7 +77,7 @@ nav:
     - Setup unity project: DeveloperGuide/SetupUnityProject/index.md
     - Setup vscode: DeveloperGuide/SetupVscode/index.md
     - Architecture: DeveloperGuide/Architecture/index.md
-    - Demo scenes: DeveloperGuide/DemoScenes/index.md    
+    - Demo scenes: DeveloperGuide/DemoScenes/index.md
     - Coding standards: DeveloperGuide/CodingStandards/index.md
     - Git: DeveloperGuide/Git/index.md
     - External libraries: DeveloperGuide/ExternalLibraries/index.md

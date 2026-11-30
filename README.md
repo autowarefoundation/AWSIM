@@ -6,7 +6,7 @@
 
 ![](/README_img/AWSIM-Autoware.png)
 
-    
+
 AWSIM is the best digital twin simulator for [Autoware](https://github.com/autowarefoundation/autoware).
 
 ## Features

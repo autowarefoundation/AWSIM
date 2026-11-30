@@ -1,6 +1,6 @@
 # Coding standards
 
-This guide is the coding standard used by AWSIM. Inspired by [C# at Google Style Guide](https://google.github.io/styleguide/) 
+This guide is the coding standard used by AWSIM. Inspired by [C# at Google Style Guide](https://google.github.io/styleguide/)
 and [Unity's CREATE A C# STYLE GUIDE](https://unity.com/resources/create-code-c-sharp-style-guide-e-book) and created with some modifications.
 Basically, please follow these guidelines for coding.
 ## C# Formatting guidelines
@@ -21,7 +21,7 @@ Basically, please follow these guidelines for coding.
 ### Organization
 - Modifiers occur in the following order: `public protected internal private new abstract virtual override sealed static readonly extern unsafe volatile async`.
 - `private` attribute is omitted.
-- Declare using namespaces in order of decreasing dependency, starting from the top. 
+- Declare using namespaces in order of decreasing dependency, starting from the top.
 - Class member ordering:
     - Group class members in the following order:
         - Nested classes, enums, delegates and events.
@@ -66,16 +66,16 @@ using System;                   // System is a primitive namespace in C#.
 using System.Collections;
 using UnityEngine;              // UnityEngine is a C#-dependent namespace.
 using UnityEngine.UI;
-using ROS2;                     // ROS2 is an external ROS2 library available 
+using ROS2;                     // ROS2 is an external ROS2 library available
                                 // in Unity.
-using Awsim.EgoVehicle;         
+using Awsim.EgoVehicle;  
 using Awsim.General;
 
 namespace Awsim.Sample.SampleNameScope
 {
     // Write XML comments in the public attribute.
     /// <summary>
-    /// XML comments.                                                
+    /// XML comments.  
     /// </summary>
     public interface ISampleInterface // Interfaces start with 'I'
     {
@@ -106,8 +106,8 @@ namespace Awsim.Sample.SampleNameScope
 
         /// <summary>
         /// XML comments.
-        /// </summary>                                              
-        // Within the same group, those with public 
+        /// </summary>  
+        // Within the same group, those with public
         // attributes are described higher.
         public class InnerPublicClass
         {
@@ -117,15 +117,15 @@ namespace Awsim.Sample.SampleNameScope
             // Public member variables are PascalCase.
             // Public member variables are basically properties.
             // Field initializers are encouraged.
-            public int Foo { get; set; } = 0;           
+            public int Foo { get; set; } = 0;  
 
             /// <summary>
             /// XML comments.
             /// </summary>
-            // For single line read-only properties, 
+            // For single line read-only properties,
             // prefer expression body properties (=>) when possible.
         }
-            public int Bar => Foo;                                  
+            public int Bar => Foo;  
 
         // Private attributes are omitted.
         class InnerPrivateClass
@@ -137,21 +137,21 @@ namespace Awsim.Sample.SampleNameScope
         /// XML comments.
         /// </summary>
         // const does not affect naming convention.
-        public const string ConstKey = "ConstKey";                  
+        public const string ConstKey = "ConstKey";  
 
         // protected member variables are _camelCase.
-        protected const string _constKey2 = "ConstKey2";             
-            
+        protected const string _constKey2 = "ConstKey2";  
+
         // Private member variables are _camelCase.
         InnerPublicClass _class = null;
 
-        int _value = 0;                                             
+        int _value = 0;  
 
         // Arrays are initialized on a single line, if possible.
-        int[] _someShortTable = { 2, 3, 4, };              
+        int[] _someShortTable = { 2, 3, 4, };  
 
         // If the element is long, break lines.
-        int[] _someLongTable = new int[3]                           
+        int[] _someLongTable = new int[3]  
         {
             2,
             3,
@@ -159,7 +159,7 @@ namespace Awsim.Sample.SampleNameScope
         };
 
         // Matrices, etc. may break lines for easier comprehension.
-        int[] _matrix = new int[9]                                  
+        int[] _matrix = new int[9]  
         {
             0, 1, 2,
             3, 4, 5,
@@ -177,7 +177,7 @@ namespace Awsim.Sample.SampleNameScope
             _class = new InnerPublicClass
             {
                 // Object initializer use a 4 space indent.
-                Foo = 1,                                            
+                Foo = 1,  
             };
         }
 
@@ -185,10 +185,10 @@ namespace Awsim.Sample.SampleNameScope
         /// XML comments.
         /// </summary>
         // No line break before opening brace.
-        public int Add(int addValue, bool useLog)                   
+        public int Add(int addValue, bool useLog)  
         {
             // Local variables are camelCase.
-            var resultValue = _value + addValue;                    
+            var resultValue = _value + addValue;  
 
             if (useLog)
             {
@@ -196,7 +196,7 @@ namespace Awsim.Sample.SampleNameScope
                 var isMinusValue = sign < 0;
 
                 // No space after unary operator and space after 'if'.
-                if (!isMinusValue)                                  
+                if (!isMinusValue)  
                 {
                     Log("Sum is minus value : ", resultValue);
                 }
@@ -209,7 +209,7 @@ namespace Awsim.Sample.SampleNameScope
             return resultValue;
 
             // Use of local functions is recommended.
-            void Log(string prefix, int value)                      
+            void Log(string prefix, int value)  
             {
                 Debug.Log(prefix + value);
             }
@@ -220,7 +220,7 @@ namespace Awsim.Sample.SampleNameScope
         /// </summary>
         public void ExpressionBodies()
         {
-            // For simple lambdas, fit on one line if possible, 
+            // For simple lambdas, fit on one line if possible,
             // no brackets or braces required.
             Func<int, int> increment = x => x + 1;
 
@@ -234,17 +234,17 @@ namespace Awsim.Sample.SampleNameScope
 
         void DoNothing() { }    // Empty blocks may be concise.
 
-        // If possible, wrap arguments 
+        // If possible, wrap arguments
         // by aligning newlines with the first argument.
         void LongFunctionNameThatCausesLineWrappingProblems(int ArgumentName,
-                                                            int p1, 
+                                                            int p1,
                                                             int p2)
         {
 
         }
 
-        // If aligning argument lines with the first argument doesn't fit, 
-        // or is difficult to read, wrap all arguments 
+        // If aligning argument lines with the first argument doesn't fit,
+        // or is difficult to read, wrap all arguments
         // on new lines with a 4 space indent.
         void AnotherLongFunctionNameThatCausesLineWrappingProblems(
             int longArgumentName, int longArgumentName2, int longArgumentName3)
@@ -256,15 +256,15 @@ namespace Awsim.Sample.SampleNameScope
         {
             int veryLongArgumentName = 1234;
             int shortArg = 1;
-            // If possible, wrap arguments 
+            // If possible, wrap arguments
             // by aligning newlines with the first argument.
-            LongFunctionNameThatCausesLineWrappingProblems(shortArg, 
+            LongFunctionNameThatCausesLineWrappingProblems(shortArg,
                                                            shortArg,
                                                            LongArgumentName);
 
 
-            // If aligning argument lines with the first argument doesn't fit, 
-            // or is difficult to read, 
+            // If aligning argument lines with the first argument doesn't fit,
+            // or is difficult to read,
             // wrap all arguments on new lines with a 4 space indent.
             LongFunctionNameThatCausesLineWrappingProblems(
                 veryLongArgumentName, veryLongArgumentName, LongArgumentName);
@@ -329,7 +329,7 @@ namespace Awsim.Sample.SampleNameScope
   commonly embedded in other objects. Good examples include Vector3,
   Quaternion and Bounds.
 - Be careful about “new” classes and structures.
-    - For example, Unity's MonoBehaviour's Update() and FixedUpdate() can negatively 
+    - For example, Unity's MonoBehaviour's Update() and FixedUpdate() can negatively
       impact performance if a new class or structure is created for each frame.
     - Be especially careful with the new class.
 
@@ -391,7 +391,7 @@ TODO
 ### Constructor vs Object Initializer syntax
 ```c#
 // Object initializer syntax
-var x = new SomeClass 
+var x = new SomeClass
 {
     Property1 = value1,
     Property2 = value2,

@@ -1,4 +1,4 @@
-# Git 
+# Git
 
 AWSIM is managed by [git](https://git-scm.com/) and [GitHub](https://github.com/).
 

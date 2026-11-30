@@ -1,6 +1,6 @@
 
 
-<popup-img src="image.png" alt="image"></popup-img> 
+<popup-img src="image.png" alt="image"></popup-img>
 [logitechg.com : Logitech G29 Steering wheel](https://www.logitechg.com/en-us/shop/p/driving-force-racing-wheel.941-000110)
 
 ## Overview
@@ -19,7 +19,7 @@ The `AWSIM-demo.x86-64` simulation (included in [AWSIM-demo.zip](../../../Downlo
         When connected to a PC, automatic calibration will start and the steering wheel will rotate. Please be careful to avoid injury.
 
 1. Check the device path for G29.
-    
+
     Enter `evtest` command.
     ```
     evtest
@@ -41,7 +41,7 @@ The `AWSIM-demo.x86-64` simulation (included in [AWSIM-demo.zip](../../../Downlo
 
 1. Enter the g29 device path in `sample-config.json`. Please replace `<device path number>` as appropriate.
 
-    !!! info 
+    !!! info
         `sample-config.json` is included in [AWSIM-demo.zip](../../../Downloads/index.md).
 
     ```json
@@ -57,7 +57,7 @@ The `AWSIM-demo.x86-64` simulation (included in [AWSIM-demo.zip](../../../Downlo
     ```
 1. Select Logitech G29 from the UI's Vehicle input device.
 
-    <popup-img src="image_1.png" alt="image_1"></popup-img> 
+    <popup-img src="image_1.png" alt="image_1"></popup-img>
 
 
 ## Key map

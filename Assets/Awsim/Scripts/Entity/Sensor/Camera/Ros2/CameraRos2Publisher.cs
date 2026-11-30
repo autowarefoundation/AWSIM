@@ -219,7 +219,7 @@ namespace Awsim.Entity
                 }
                 request.GetData<byte>().CopyTo(_imageDataBuffer);
 
-                // TODO: Currently, publishing is not asynchronous because AsyncCPUReadback requests are slow. 
+                // TODO: Currently, publishing is not asynchronous because AsyncCPUReadback requests are slow.
                 //       Investigate the impact of async publishing.
             }
 

@@ -19,11 +19,11 @@ namespace Awsim.Usecase.TrafficSimulation
 
     /// <summary>
     /// Interface for traffic simulators
-    /// </summary>  
+    /// </summary>
     public interface ITrafficSimulator
     {
         /// <summary>
-        /// Try to spawn a prefab in a given spawn location. 
+        /// Try to spawn a prefab in a given spawn location.
         /// </summary>
         /// <param name="prefab"></param>
         /// <param name="spawnPoint"></param>
