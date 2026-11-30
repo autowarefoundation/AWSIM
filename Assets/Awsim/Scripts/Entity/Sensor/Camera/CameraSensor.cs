@@ -86,7 +86,7 @@ namespace Awsim.Entity
 
             /// <summary>
             /// Get distortion parameters for plumb bob model.
-            /// 
+            ///
             /// Distrion Coefficients = { k1, k2, p1, p2, k3 }
             /// </summary>
             /// <returns>Distorion coefficients.</returns>
@@ -179,7 +179,7 @@ namespace Awsim.Entity
 
             /// <summary>
             /// Get distortion parameters for plumb bob model.
-            /// 
+            ///
             /// Distrion Coefficients = { k1, k2, p1, p2, k3 }
             /// </summary>
             /// <returns>Distorion coefficients.</returns>
@@ -223,7 +223,7 @@ namespace Awsim.Entity
             ///
             /// For monocular camera Tx = Ty = 0, and P[1:3,1:3] = K
             ///     [fx'] [  0] [cx'] [ Tx]         [ 0] [ 1] [ 2] [ 3]
-            /// P = [  0] [fy'] [cy'] [ Ty] index = [ 4] [ 5] [ 6] [ 7]// 
+            /// P = [  0] [fy'] [cy'] [ Ty] index = [ 4] [ 5] [ 6] [ 7]//
             ///     [  0] [  0] [  1] [  0]         [ 8] [ 9] [10] [11]
             /// </summary>
             /// <returns>Projection camera matrix</returns>

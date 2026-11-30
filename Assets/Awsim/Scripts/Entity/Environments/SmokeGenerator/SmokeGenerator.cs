@@ -16,8 +16,8 @@ using System;
 using UnityEngine;
 
 namespace Awsim.Entity
-{ 
-    [RequireComponent(typeof (MeshRenderer))]
+{
+    [RequireComponent(typeof(MeshRenderer))]
 
     /// <summary>
     /// Smoke Generator class.
@@ -55,25 +55,25 @@ namespace Awsim.Entity
             [SerializeField]
             [Range(0.0f, 0.5f)]
             float _initialPlaneVelocity;
-            
-            
+
+
             [Tooltip("Specifies the vertical velocity of a smoke particle in [m/s].")]
             [SerializeField]
             [Range(-0.5f, 3.0f)]
             float _initialVerticalVelocity;
-            
+
 
             [Tooltip("Specifies the acceleration of a smoke particle in the x-z plane in [m/s^2].")]
             [SerializeField]
             [Range(-0.1f, 0.1f)]
             float _planeAcceleration;
-            
+
 
             [Tooltip("Specifies the vertical acceleration of a smoke particle in [m/s^2].")]
             [SerializeField]
             [Range(-0.1f, 0.1f)]
             float _verticalAcceleration;
-            
+
         }
 
         /// <summary>
@@ -107,25 +107,25 @@ namespace Awsim.Entity
         [SerializeField]
         [Range(0.01f, 3.0f)]
         float _particleRangeRadius = 2.0f;
-        
+
 
         [Tooltip("Specifies the size of a smoke particle in [m].")]
         [SerializeField]
         [Range(0.005f, 0.1f)]
         float _particleSize = 0.07f;
-        
+
 
         [Tooltip("Specifies the average lifetime of a particle in [s].")]
         [SerializeField]
         [Range(5.0f, 15.0f)]
         float _averageLifetime = 7.5f;
-        
+
 
         [Tooltip("Specifies the variation range of lifetime of a particle in [s].")]
         [SerializeField]
         [Range(0.0f, 5.0f)]
         float _variationLifetime = 2.5f;
-        
+
 
         [SerializeField]
         SmokeParticlePhysics _physics;
@@ -155,7 +155,7 @@ namespace Awsim.Entity
                 }
             }
         }
-        
+
         /// <summary>
         /// Returns initial velocity and acceleration of particle.
         /// </summary>

@@ -14,7 +14,7 @@ The following extensions are included (`.fbx` `.pcd` `.osm` `.png` `.anim` `.uni
 ## AWSIM specific code is distributed under Apache2.0 License.  
 
 **********************************************************************************
-                                 
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -220,7 +220,7 @@ The following extensions are included (`.fbx` `.pcd` `.osm` `.png` `.anim` `.uni
 
 **********************************************************************************
 
-## AWSIM specific assets are distributed under CC BY-NC License. 
+## AWSIM specific assets are distributed under CC BY-NC License.
 
 Attribution-NonCommercial 4.0 International
 

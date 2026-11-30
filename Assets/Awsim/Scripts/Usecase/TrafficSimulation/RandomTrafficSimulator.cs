@@ -111,8 +111,8 @@ namespace Awsim.Usecase.TrafficSimulation
         public void GetRandomSpawnInfo(out NpcVehicleSpawnPoint spawnPoint, out TrafficSimNpcVehicle prefab)
         {
             // NPC prefab is randomly chosen and is fixed until it is spawned. This is due to avoid prefab "bound" race conditions
-            // when smaller cars will always be chosen over larger ones while the spawning process checks if the given prefab can be 
-            // put in the given position. 
+            // when smaller cars will always be chosen over larger ones while the spawning process checks if the given prefab can be
+            // put in the given position.
             if (nextPrefabToSpawn == null)
             {
                 nextPrefabToSpawn = npcVehicleSpawner.GetRandomPrefab();

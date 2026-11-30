@@ -2,16 +2,16 @@ AWSIM Licenses
 
 AWSIM License Applies to autowarefoundation/AWSIM repositories and all content contained in the Releases(https://github.com/autowarefoundation/AWSIM/releases).
 
-* AWSIM specific code is distributed under Apache2.0 License.  
+* AWSIM specific code is distributed under Apache2.0 License.
 The following extensions are included (*.cs *.compute *.xml)
 
-* AWSIM specific assets are distributed under CC BY-NC License.  
+* AWSIM specific assets are distributed under CC BY-NC License.
 The following extensions are included (*.fbx *.pcd *.osm *.png *.anim *.unitypackage *.x86_64)
 
 * Hosting and publishing of AWSIM documents (docs/) is not permitted except for this web site.
-                                 
+
 **********************************************************************************
-                                 
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -624,5 +624,3 @@ the avoidance of doubt, this paragraph does not form part of the
 public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
-
-

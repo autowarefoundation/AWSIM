@@ -53,7 +53,7 @@ namespace Awsim.Usecase.TrafficSimulation
     /// <summary>
     /// Simulate NPC traffic. (Currently only Vehicle is supported)
     /// - Use provided route
-    /// - Continue driving randomly when the route ends 
+    /// - Continue driving randomly when the route ends
     /// - Traffic light control based on the Vienna Convention
     /// </summary>
     public class RouteTrafficSimulator : ITrafficSimulator
@@ -105,8 +105,8 @@ namespace Awsim.Usecase.TrafficSimulation
         public void GetRandomSpawnInfo(out NpcVehicleSpawnPoint spawnPoint, out TrafficSimNpcVehicle prefab)
         {
             // NPC prefab is randomly chosen and is fixed until it is spawned. This is due to avoid prefab "bound" race conditions
-            // when smaller cars will always be chosen over larger ones while the spawning process checks if the given prefab can be 
-            // put in the given position. 
+            // when smaller cars will always be chosen over larger ones while the spawning process checks if the given prefab can be
+            // put in the given position.
             if (nextPrefabToSpawn == null)
             {
                 nextPrefabToSpawn = npcVehicleSpawner.GetRandomPrefab();

@@ -10,7 +10,7 @@ It is designed to be easy to use with key components in a commonly use and with 
 
 AWSIM uses a layered architecture. Dependencies are built on the following layers. The layers are separated by the root namespace.
 
-``` mermaid 
+``` mermaid
 flowchart LR
     Scene --> UI
     UI --> Usecase

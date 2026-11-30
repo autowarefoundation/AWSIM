@@ -22,8 +22,8 @@ Awsim       //  root directory.
  │  │  |                            // external project dependencies
  │  │  |                            // (e.g. Ninshinjuku map asset).
  │  │  │                            // The directory is added to `.gitignore`
- │  │  │ 
- │  │  │ 
+ │  │  │
+ │  │  │
  │  │  ├─Fonts                      // Fonts including text mesh pro sdf.
  │  │  │
  │  │  │

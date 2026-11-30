@@ -24,9 +24,9 @@ namespace Awsim.Scene.PcdGenerationDemo
         [SerializeField] FollowCamera _followCamera;
 
 
-    
+
         void Start()
-        { 
+        {
             AwsimRos2Node.Initialize();     // For point cloud time stamp.
             _pcdGenerator.Initialize();
             _followCamera.Initialize();

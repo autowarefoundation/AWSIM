@@ -23,7 +23,7 @@ AWSIM is the best scene simulator for [Autoware](https://github.com/autowarefoun
 - Many predefined components included
     - Vehicle dynamic models
     - Sensor models
-    - Environment configuration 
+    - Environment configuration
     - ROS2 communication, etc
 - Support for Ubuntu 22.04
 - ROS2 native communication (humble)
@@ -35,7 +35,7 @@ AWSIM is the best scene simulator for [Autoware](https://github.com/autowarefoun
 
 [Quick start demo](../GettingStarted/QuickStartDemo/index.md){.md-button}
 
-<!-- 
+<!--
 ### Image alignment
 
 

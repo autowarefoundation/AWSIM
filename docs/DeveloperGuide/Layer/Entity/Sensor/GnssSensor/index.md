@@ -60,7 +60,7 @@ GnssSensor can add an `Action` type callback that takes `GnssSensor.IReadOnlyOut
 _gnssSensor.OnOutput += Publish;
 ```
 
-<br> 
+<br>
 
 ## GnssRos2Publisher class
 

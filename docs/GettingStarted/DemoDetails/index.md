@@ -33,7 +33,7 @@ This vehicle dynamics model was created for Autoware simulation, and assuming th
 - Longitudinal control by acceleration ($\frac{m}{s^2}$).
 - Lateral control by two-wheel model.
 - Compute pose by physics engine.
-- Mass-spring-damper suspension model. 
+- Mass-spring-damper suspension model.
 - Automatic gear.(`P`, `D`, `R`, `N`)
 - Effect of gradient resistance.
 - Tire animation and signal light effects.
@@ -98,8 +98,8 @@ UI allows checking and switching the current control mode.
 | <popup-img src="image_3.png"></popup-img> | <popup-img src="image_4.png"></popup-img> |
 
 !!! info
-    
-    Control mode can also be changed from Topic.   
+
+    Control mode can also be changed from Topic.  
     ```ros2 service call input/control_mode_request autoware_vehicle_msgs/srv/ControlModeCommand "mode: 1"```
 
     The following modes are supported.  
@@ -188,7 +188,7 @@ The Traffic settings UI allows you to change the content of the traffic.
 
 <popup-img src="environment.png" width="500" alt="environment"></popup-img>
 
-Map for the demo simulation is [West Shinjuku Tokyo Japan](https://maps.app.goo.gl/rXxhvdEm9L7WSAgH6). Road surfaces, lanes, traffic signals, signs, etc. are reproduced as in reality. For performance, the building is simplified. 
+Map for the demo simulation is [West Shinjuku Tokyo Japan](https://maps.app.goo.gl/rXxhvdEm9L7WSAgH6). Road surfaces, lanes, traffic signals, signs, etc. are reproduced as in reality. For performance, the building is simplified.
 
 
 
@@ -312,7 +312,7 @@ Two ROS2 nodes are used in AWSIM.
 AWSIM ros2 pub/sub, with the exception of the pointcloud, will use the `AWSIM` ros2 node.
 For performance, the pointcloud topic output from the LiDAR sensor is published from the `RGL` ros2 node.
 
-!!! info 
+!!! info
     You can check ros2 topic list. (Using a terminal with ros2 sourced)
     ```
     ros2 topic list

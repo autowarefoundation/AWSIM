@@ -20,7 +20,7 @@ namespace Awsim.Common
 {
     /// <summary>
     /// Clock publisher class for Ros2.
-    /// Clock publishing runs in a separate thread from unity. 
+    /// Clock publishing runs in a separate thread from unity.
     /// Therefore, it is possible to publish at a higher hz than the main thread of unity.
     /// </summary>
     public class ClockRos2Publisher : MonoBehaviour

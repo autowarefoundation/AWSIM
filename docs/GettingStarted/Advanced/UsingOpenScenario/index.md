@@ -3,7 +3,7 @@
 
 ## Overview
 
-``` mermaid 
+``` mermaid
 flowchart LR
     AWSIM <--ROS2--> Autoware
     AWSIM <--ZeroMQ--> ScenarioSimulator
@@ -35,7 +35,7 @@ flowchart LR
 
     ```
     sudo apt -y update
-    sudo apt -y install git 
+    sudo apt -y install git
     ```
     - git is required for cloning repositories such as Autoware, AWSIM.
 
@@ -78,14 +78,14 @@ flowchart LR
 
     ```
     When you run this script, it will prompt several questions. The recommended answers are:
-    
+
     - `Are you sure you want to run setup? [y/N]` → **y**
         - This starts the environment setup process.
-    
+
     - `Install NVIDIA libraries? [y/N]` → **y**  
         - This installs GPU driver, CUDA, cuDNN, TensorRT.  
         - You may choose **n** if you prefer to install them manually or already have them installed.
-    
+
     - `Download artifacts? [y/N]` → **y**
         - Downloads prebuilt artifacts.
 

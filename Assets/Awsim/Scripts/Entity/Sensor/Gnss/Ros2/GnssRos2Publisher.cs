@@ -29,7 +29,7 @@ namespace Awsim.Entity
 
         [Header("NavSatFix Output")]
         [SerializeField] string _navSatFixTopic = "/sensing/gnss/ublox/nav_sat_fix";
-        [SerializeField] string _frameId = "map"; 
+        [SerializeField] string _frameId = "map";
         [SerializeField]
         QosSettings _qosSettings = new QosSettings(ReliabilityPolicy.QOS_POLICY_RELIABILITY_RELIABLE,
                                                    DurabilityPolicy.QOS_POLICY_DURABILITY_VOLATILE,
@@ -52,7 +52,7 @@ namespace Awsim.Entity
                 _gnssSensor = instance;
             }
         }
-        
+
         public void Initialize()
         {
             if (_gnssSensor == null)
@@ -107,7 +107,7 @@ namespace Awsim.Entity
                     if (_navSatFixPublisher == null || data?.GeoCoordinate == null)
                     {
                         return;
-                    } 
+                    }
                     _navSatFixMsg.Latitude = data.GeoCoordinate.Latitude;
                     _navSatFixMsg.Longitude = data.GeoCoordinate.Longitude;
                     _navSatFixMsg.Altitude = data.GeoCoordinate.Altitude;

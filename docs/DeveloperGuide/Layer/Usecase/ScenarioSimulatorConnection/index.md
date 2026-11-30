@@ -9,7 +9,7 @@ This page provides an overview of connecting to `Scenario Simulator v2` and inst
 
 ## Abstract
 [`Scenario Simulator v2`](https://tier4.github.io/scenario_simulator_v2-docs/) (`SS2`) is a scenario testing framework specifically developed for `Autoware`.<br>
-It serves as a tool for `Autoware` developers to conveniently create and execute scenarios across different simulators. 
+It serves as a tool for `Autoware` developers to conveniently create and execute scenarios across different simulators.
 
 `Scenario Simulator Connection` uses [`ZeroMQ`](https://tier4.github.io/scenario_simulator_v2-docs/developer_guide/ZeroMQ/) Inter-Process communication for seamless interaction between the `AWSIM` and the `SS2`.<br>
 To ensure synchronous operation of the `SS2`, `Scenario Simulator Connection` utilizes the `Request/Reply` sockets provided by `ZeroMQ` and exchanges binarized data through `Protocol Buffers`.<br>

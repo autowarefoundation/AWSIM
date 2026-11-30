@@ -130,7 +130,7 @@ namespace Awsim.Entity
             const string _lightOnFlag = "_LightOn";
             const float _flashIntervalSec = 0.5f;                // flash bulb lighting interval(sec).
 
-            float _timer = 0;                            // used for flashing status.     NOTE: Might as well make it static and refer to the same time. 
+            float _timer = 0;                            // used for flashing status.     NOTE: Might as well make it static and refer to the same time.
             Color _defaultEmissiveColor;                 // default bulb material emissive color.
             float _defaultEmissiveExposureWeight;        // default bulb mateiral emissive exposure weight
             Dictionary<BulbColor, EmissionConfig> _bulbColorConfigPairs;
@@ -159,7 +159,7 @@ namespace Awsim.Entity
                 _defaultEmissiveExposureWeight = _material.GetFloat(_emissiveExposureWeight);
 #elif URP
                 _defaultEmissiveColor = _material.GetColor(_emissiveColor);
-                
+
 #endif
                 _initialized = true;
             }
@@ -199,7 +199,7 @@ namespace Awsim.Entity
             }
 
             /// <summary>
-            /// Called from TrafficLight class. 
+            /// Called from TrafficLight class.
             /// Update timer for bulb flashing.
             /// </summary>
             /// <param name="deltaTime"></param>
@@ -217,7 +217,7 @@ namespace Awsim.Entity
             }
 
             /// <summary>
-            ///  Called from TrafficLight class. 
+            ///  Called from TrafficLight class.
             ///  Discard the material instance.
             /// </summary>
             public void DestroyMaterial()

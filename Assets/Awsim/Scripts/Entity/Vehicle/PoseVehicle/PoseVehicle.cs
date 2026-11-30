@@ -428,7 +428,7 @@ namespace Awsim.Entity
             }
         }
 
-        // Draw bounding box 
+        // Draw bounding box
         void OnDrawGizmos()
         {
             // Cache Gizmos default values.

@@ -24,7 +24,7 @@ namespace Awsim.Entity
         /// </summary>
         /// <param name="type"></param>
         /// <returns>Converted BulbType.</returns>
-        /// 
+        ///
         public static byte UnityToRosBulbShape(TrafficLight.BulbType type)
         {
             if (type == TrafficLight.BulbType.AnyCircleBulb || type == TrafficLight.BulbType.RedBulb || type == TrafficLight.BulbType.YellowBulb || type == TrafficLight.BulbType.GreenBulb)
@@ -52,7 +52,7 @@ namespace Awsim.Entity
         /// </summary>
         /// <param name="status"></param>
         /// <returns>Converted BulbStatus.</returns>
-        /// 
+        ///
         public static byte UnityToRosBulbStatus(TrafficLight.BulbStatus status)
         {
             if (status == TrafficLight.BulbStatus.SolidOff)
@@ -70,7 +70,7 @@ namespace Awsim.Entity
         /// </summary>
         /// <param name="color"></param>
         /// <returns>Converted BulbColor.</returns>
-        /// 
+        ///
         public static byte UnityToRosBulbColor(TrafficLight.BulbColor color)
         {
             if (color == TrafficLight.BulbColor.Red)
