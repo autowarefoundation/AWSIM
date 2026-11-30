@@ -33,3 +33,9 @@ jobs:
 
       - name: Run pre-commit
         uses: pre-commit/action@v3.0.1
+
+      - name: Push fixes with pre-commit-ci-lite
+        if: always()
+        uses: pre-commit-ci/lite-action@v1.2.0
+        with:
+          msg: "style(pre-commit): autofix"
