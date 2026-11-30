@@ -4,6 +4,10 @@ on:
     branches:
       - master 
       - main
+    paths:
+      - docs/**
+      - mkdocs.yml
+      - .github/workflows/documentation_generation.yml
 jobs:
   deploy:
     runs-on: ubuntu-24.04
