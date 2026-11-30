@@ -65,7 +65,7 @@ The basic *ROS2* msgs types that are supported in *AWSIM* by default include:
     - [`action_msgs`](https://index.ros.org/p/action_msgs/),
     - [`rosgraph_msgs`](https://index.ros.org/p/rosgraph_msgs/),
     - [`test_msgs`](https://index.ros.org/p/test_msgs/).
-- [autoware_msgs](https://github.com/autowarefoundation/autoware):
+- [autoware_msgs](https://github.com/autowarefoundation/autoware_msgs) (version `1.13.0`):
     - [`autoware_common_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_common_msgs),
     - [`autoware_control_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_control_msgs),
     - [`autoware_localization_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_localization_msgs),
@@ -75,14 +75,18 @@ The basic *ROS2* msgs types that are supported in *AWSIM* by default include:
     - [`autoware_sensing_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_sensing_msgs),
     - [`autoware_system_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_system_msgs),
     - [`autoware_vehicle_msgs`](https://github.com/autowarefoundation/autoware_msgs/tree/main/autoware_vehicle_msgs).
-- [tier4_autoware_msgs](https://github.com/tier4/tier4_autoware_msgs):
-    - [`tier4_control_msgs`](https://github.com/tier4/tier4_autoware_msgs/tree/tier4/universe/tier4_control_msgs),
-    - [`tier4_vehicle_msgs`](https://github.com/tier4/tier4_autoware_msgs/tree/tier4/universe/tier4_vehicle_msgs).
+- [tier4_autoware_msgs](https://github.com/tier4/tier4_autoware_msgs) (version `1.0.0-alpha`):
+    - [`tier4_control_msgs`](https://github.com/tier4/tier4_autoware_msgs/tree/1.0.0-alpha/tier4_control_msgs),
+    - [`tier4_rtc_msgs`](https://github.com/tier4/tier4_autoware_msgs/tree/1.0.0-alpha/tier4_rtc_msgs),
+    - [`tier4_vehicle_msgs`](https://github.com/tier4/tier4_autoware_msgs/tree/1.0.0-alpha/tier4_vehicle_msgs).
 - Others:
+    - [`geographic_msgs`](https://index.ros.org/p/geographic_msgs/) (version `1.0.6`, a dependency of `autoware_map_msgs`),
     - [`tf2_msgs`](https://index.ros.org/p/tf2_msgs/),
     - [`unique_identifier_msgs`](https://index.ros.org/p/unique_identifier_msgs/).
 
 In order for the message package to be used in *Unity*, its `*.dll` and `*.so` libraries must be generated using `R2FU`.
+
+The `R2FU` plugin in *AWSIM* is a standalone build for *ROS2* `humble`. It uses [ros2-for-unity](https://github.com/RobotecAI/ros2-for-unity) commit `4eb0dac` and [ros2cs](https://github.com/RobotecAI/ros2cs) commit `0709073`. Use `ros2cs` commit `0709073` or newer for a standalone build. Version `1.3.0` does not include the `spdlog`, `fmt` and *CycloneDDS* libraries in the build.
 
 ## AddCustomRos2Message
 If you want to use custom message in *AWSIM*, you need to generate the appropriate files, to do this you have to build `ROS2ForUnity` yourself - please follow the steps below. Remember to start with [prerequisities](#prerequisites) though.
