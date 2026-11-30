@@ -1,8 +1,3 @@
-ci:
-  autofix_commit_msg: "style(pre-commit): autofix"
-  # pre-commit.ci has no .NET SDK. The pre-commit GitHub Actions workflow runs this hook.
-  skip: [dotnet-format]
-
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
