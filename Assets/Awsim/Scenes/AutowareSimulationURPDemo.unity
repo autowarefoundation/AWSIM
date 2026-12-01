@@ -222524,7 +222524,7 @@ MonoBehaviour:
   _vehicleEmergencyStampedTopic: /control/command/emergency_cmd
   _qosSettings:
     _reliabilityPolicy: 1
-    _durabilityPolicy: 1
+    _durabilityPolicy: 2
     _historyPolicy: 1
     _depth: 1
 --- !u!1 &6056461472033470726
