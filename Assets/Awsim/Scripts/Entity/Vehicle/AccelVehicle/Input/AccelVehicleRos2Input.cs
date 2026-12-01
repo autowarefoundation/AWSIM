@@ -41,7 +41,7 @@ namespace Awsim.Entity
     [SerializeField] string _vehicleEmergencyStampedTopic = "/control/command/emergency_cmd";
     [SerializeField]
     QosSettings _qosSettings = new QosSettings(ReliabilityPolicy.QOS_POLICY_RELIABILITY_RELIABLE,
-                                               DurabilityPolicy.QOS_POLICY_DURABILITY_TRANSIENT_LOCAL,
+                                               DurabilityPolicy.QOS_POLICY_DURABILITY_VOLATILE,
                                                HistoryPolicy.QOS_POLICY_HISTORY_KEEP_LAST,
                                                1);
 
